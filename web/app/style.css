@@ -1,29 +1,28 @@
-/* Discovery Engine · Material Design 3–inspired tokens (not an official Google product) */
+/* Discovery Engine · fixed professional light palette (not an official Google product) */
 
-:root,
-[data-theme='light'] {
-  --color-bg: #f5f7fb;
+:root {
+  --color-bg: #f3f5f7;
   --color-surface: #ffffff;
-  --color-elevated: #eef1f6;
-  --color-primary: #1a73e8;
-  --color-primary-deep: #0b57d0;
-  --color-primary-container: #d3e3fd;
+  --color-elevated: #e8edf1;
+  --color-primary: #0d4f6b;
+  --color-primary-deep: #083a50;
+  --color-primary-container: #d6e8ef;
   --color-on-primary: #ffffff;
-  --color-text: #1f1f1f;
-  --color-text-secondary: #5f6368;
-  --color-border: #e0e3e7;
-  --color-success: #1e8e3e;
-  --color-warning: #f9ab00;
-  --color-error: #d93025;
-  --color-chart-1: #1a73e8;
-  --color-chart-2: #34a853;
-  --color-chart-3: #f9ab00;
-  --color-chart-4: #ea4335;
-  --color-chart-5: #9334e6;
-  --color-chart-6: #00acc1;
-  --shadow-sm: 0 1px 2px rgba(32, 33, 36, 0.06);
-  --shadow-md: 0 2px 10px rgba(32, 33, 36, 0.08);
-  --shadow-lg: 0 8px 28px rgba(32, 33, 36, 0.12);
+  --color-text: #1a2332;
+  --color-text-secondary: #5c6b7a;
+  --color-border: #d5dde5;
+  --color-success: #2f6b4f;
+  --color-warning: #b07d1a;
+  --color-error: #a33b32;
+  --color-chart-1: #0d4f6b;
+  --color-chart-2: #3d7a6a;
+  --color-chart-3: #b08a2e;
+  --color-chart-4: #a34e42;
+  --color-chart-5: #5a6b8a;
+  --color-chart-6: #4a8494;
+  --shadow-sm: 0 1px 2px rgba(26, 35, 50, 0.05);
+  --shadow-md: 0 2px 10px rgba(26, 35, 50, 0.07);
+  --shadow-lg: 0 8px 28px rgba(26, 35, 50, 0.1);
   --sidebar-width: 248px;
   --header-height: 64px;
   --radius-sm: 8px;
@@ -45,31 +44,6 @@
   --content-max: 1120px;
 }
 
-[data-theme='dark'] {
-  --color-bg: #0f1011;
-  --color-surface: #1a1b1c;
-  --color-elevated: #252628;
-  --color-primary: #a8c7fa;
-  --color-primary-deep: #8ab4f8;
-  --color-primary-container: #0842a0;
-  --color-on-primary: #062e6f;
-  --color-text: #e8eaed;
-  --color-text-secondary: #9aa0a6;
-  --color-border: #3c4043;
-  --color-success: #81c995;
-  --color-warning: #fdd663;
-  --color-error: #f28b82;
-  --color-chart-1: #a8c7fa;
-  --color-chart-2: #81c995;
-  --color-chart-3: #fdd663;
-  --color-chart-4: #f28b82;
-  --color-chart-5: #d7aefb;
-  --color-chart-6: #78d9ec;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.5);
-}
-
 *,
 *::before,
 *::after {
@@ -79,10 +53,6 @@
 html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
-}
-
-html[data-theme='dark'] {
-  color-scheme: dark;
 }
 
 body {
@@ -113,10 +83,6 @@ a {
   color: var(--color-primary-deep);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
-}
-
-[data-theme='dark'] a {
-  color: var(--color-primary);
 }
 
 button,
@@ -176,10 +142,6 @@ button.primary:hover:not(:disabled) {
   color: #fff;
 }
 
-[data-theme='dark'] button.primary:hover:not(:disabled) {
-  color: var(--color-on-primary);
-}
-
 button.ghost,
 button.linkish {
   background: transparent;
@@ -191,11 +153,6 @@ button.linkish {
   font-weight: 500;
   text-align: left;
   justify-content: flex-start;
-}
-
-[data-theme='dark'] button.ghost,
-[data-theme='dark'] button.linkish {
-  color: var(--color-primary);
 }
 
 button.linkish:hover {
@@ -319,10 +276,6 @@ button.linkish:hover {
   line-height: 1.2;
 }
 
-[data-theme='dark'] .app-header-brand .eyebrow {
-  color: var(--color-primary);
-}
-
 .app-header-brand .disclaimer {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
@@ -412,10 +365,6 @@ button.linkish:hover {
   color: var(--color-primary-deep);
 }
 
-[data-theme='dark'] .nav-item[aria-current='page'] {
-  color: var(--color-primary);
-}
-
 .nav-item .material-symbols-outlined {
   font-size: 20px;
   width: 24px;
@@ -480,6 +429,7 @@ article.card {
   margin: 0;
   box-shadow: var(--shadow-sm);
   overflow-wrap: break-word;
+  text-align: left;
 }
 
 .grid-2 > .card,
@@ -498,9 +448,11 @@ article.card {
   gap: var(--space-3);
 }
 
+/* Overview KPI metric cards only — centered */
 .kpi-card {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-1);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -508,6 +460,15 @@ article.card {
   padding: var(--space-3) var(--space-3) var(--space-4);
   box-shadow: var(--shadow-sm);
   min-height: 112px;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.kpi-card .label,
+.kpi-card .caption,
+.kpi-card .kpi-value,
+.kpi-card .kpi-meta {
+  text-align: center;
 }
 
 .kpi-card .label {
@@ -526,6 +487,7 @@ article.card {
 .kpi-meta {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
   margin-top: auto;
   padding-top: var(--space-1);
@@ -534,6 +496,7 @@ article.card {
 .kpi-meta-row {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
@@ -581,11 +544,6 @@ article.card {
   color: var(--color-primary-deep);
 }
 
-[data-theme='dark'] .filter-chip[aria-pressed='true'],
-[data-theme='dark'] .chip.active {
-  color: var(--color-primary);
-}
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -607,10 +565,6 @@ article.card {
   background: var(--color-primary-container);
   color: var(--color-primary-deep);
   border-color: transparent;
-}
-
-[data-theme='dark'] .badge-live {
-  color: var(--color-primary);
 }
 
 .badge-partial {
@@ -885,57 +839,6 @@ tr:last-child td {
   margin-top: var(--space-2);
 }
 
-/* Theme menu */
-.theme-menu {
-  position: relative;
-}
-
-.theme-menu-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 8px 14px;
-  font-size: 0.875rem;
-}
-
-.theme-menu-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  min-width: 200px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  padding: 6px;
-  z-index: 60;
-  list-style: none;
-  margin: 0;
-}
-
-.theme-menu-list li button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: none;
-  background: transparent;
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  text-align: left;
-  justify-content: flex-start;
-}
-
-.theme-menu-list li button[aria-checked='true'] {
-  background: var(--color-primary-container);
-}
-
-.theme-menu-list .check {
-  margin-left: auto;
-  font-size: 18px;
-}
-
 textarea {
   display: block;
   width: 100%;
@@ -1024,6 +927,108 @@ article.card + article.card {
   max-width: 48rem;
 }
 
+/* Discovery workflow diagram (How we did this) */
+.workflow-card {
+  overflow: hidden;
+}
+
+.workflow-note {
+  margin-bottom: var(--space-3);
+  max-width: 44rem;
+}
+
+.workflow-figure {
+  margin: var(--space-2) 0 var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.workflow-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.workflow-flow {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.workflow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.workflow-node {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--space-3);
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.workflow-index {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.workflow-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.workflow-detail {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.workflow-count {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-primary-deep);
+}
+
+.workflow-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+  color: var(--color-primary);
+}
+
+.workflow-arrow .material-symbols-outlined {
+  font-size: 20px;
+}
+
 @media (max-width: 1100px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1031,6 +1036,10 @@ article.card + article.card {
 }
 
 @media (max-width: 960px) {
+  .workflow-figure {
+    display: none;
+  }
+
   .app-shell {
     grid-template-columns: 1fr;
   }

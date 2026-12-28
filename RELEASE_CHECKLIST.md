@@ -13,7 +13,7 @@
 | Private archive outside `web/` | Confirmed by `public_access` tests |
 | `insights.json` path sanitisation | Relative labels only (`private/runs.sqlite`, `web/app/evidence.json`) |
 | AI Evidence Log | Sanitised page + Methodology link: `/ai-evidence-log` (not a full product feature) |
-| Theme: light / dark / system | Implemented with `localStorage` + `prefers-color-scheme` |
+| Colour | Fixed professional light palette (appearance toggle removed) |
 | Live AI route | `/api/analyse` unchanged; server-side key + quotas |
 
 ## Privacy review (published excerpts)
@@ -46,7 +46,7 @@
 - Research live pilot remains **10** approved records (6 live + 4 partial); **913** candidates unapproved.
 - Only **1** opportunity fully ranked (Timing O009); others intentionally unranked.
 - In-memory public quotas are insufficient across multiple Vercel instances without Upstash.
-- This UI is a **research prototype** inspired by Google Pay / Material Design — **not** an official Google product.
+- This UI is a **research prototype** for Google Pay shared-expense discovery — **not** an official Google product.
 
 ## Explicit non-goals for this checklist
 

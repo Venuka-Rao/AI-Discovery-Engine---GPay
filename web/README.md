@@ -15,7 +15,7 @@ This repository folder is the **web** deploy root only. Private research archive
 
 The Discovery Engine is publicly accessible. Visitors do not sign up, log in, enter a passcode, or provide API keys. Anyone with the URL can explore published evidence and, when free quota remains, run single-record Live AI analysis.
 
-Appearance: **Light**, **Dark**, or **System default** (first visit). Preference is stored in `localStorage` when available.
+Uses a fixed light professional colour palette (no appearance / dark-mode toggle).
 
 ## Optional live AI
 
@@ -51,4 +51,4 @@ Static JSON holds the historical sample and published insights. Session Live AI 
 - Private CSV bulk browsing and human labelling UIs
 - Consumer-facing MVP product
 
-This UI is an independent student research prototype inspired by Google Pay / Material Design — **not an official Google product**.
+This UI is an independent student research prototype for Google Pay shared-expense discovery — **not an official Google product**.

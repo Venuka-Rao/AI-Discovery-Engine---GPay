@@ -1,5 +1,7 @@
 'use client'
 
+import WorkflowDiagram from '../WorkflowDiagram.js'
+
 export default function MethodView({ stats, insights }) {
   const meta = insights?.meta || {}
   const funnel = insights?.metrics?.funnel || {}
@@ -9,6 +11,8 @@ export default function MethodView({ stats, insights }) {
       <p className="page-lead">
         Short version of how this research was done — and what you should <em>not</em> conclude from it.
       </p>
+
+      <WorkflowDiagram />
 
       <section className="card">
         <h2 className="title-section">In one minute</h2>

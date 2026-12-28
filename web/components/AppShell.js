@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import ThemeMenu from './ThemeMenu.js'
 
 export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
@@ -42,7 +41,6 @@ export default function AppShell({ pageId, onNavigate, children }) {
         </div>
         <span className="app-header-page">{current.label}</span>
         <div className="app-header-spacer" />
-        <ThemeMenu />
       </header>
 
       {drawerOpen ? (

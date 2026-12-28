@@ -1,6 +1,4 @@
 import { Roboto } from 'next/font/google'
-import { THEME_BOOTSTRAP } from '../lib/theme.js'
-import ThemeProvider from '../components/ThemeProvider.js'
 import './style.css'
 
 const roboto = Roboto({
@@ -19,17 +17,14 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={roboto.variable}>
+    <html lang="en" className={roboto.variable}>
       <head>
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
         />
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
       </head>
-      <body className={roboto.className}>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className={roboto.className}>{children}</body>
     </html>
   )
 }
