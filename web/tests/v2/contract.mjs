@@ -1275,3 +1275,39 @@ test('rejection messages distinguish missing evidence, inexact quotes and paymen
     assert.equal(r.analysis,undefined)
   }
 })
+
+test('Quick settle recovers both missing links from an explicit reimbursement sentence',async()=>{
+  const text=SYN.fast
+  const a=okSettlement(text,{evidence:[{field:'settlement.within_seven_days',text}]})
+  const before=validateAnalysis(a,text)
+  assert.deepEqual(before.errors,['missing_evidence_for:settlement.payment_state','missing_evidence_for:settlement.scope'])
+  const r=await analyseV2(text,{mockResponse:a})
+  assert.equal(r.ok,true)
+  assert.deepEqual(r.linkedFields,['settlement.payment_state','settlement.scope'])
+  assert.ok(r.analysis.evidence.slice(1).every(e=>e.text==='Everyone reimbursed me by Sunday.'))
+})
+
+test('provider requires individual evidence slots and normalises them to public V2',async()=>{
+  const text='Our group entered the shared expense. Each person repaid the full amount.'
+  const a=okSettlement(text,{evidence:[]})
+  let contract
+  const r=await analyseV2(text,{env:{GROQ_API_KEY:'test'},fetchImpl:async(_,opts)=>{
+    contract=JSON.parse(opts.body).response_format.json_schema.schema
+    return Response.json({choices:[{message:{content:JSON.stringify({...a,settlement_quotes:{payment_state:text,scope:text,within_seven_days:text}})}}]})
+  }})
+  assert.ok(contract.required.includes('settlement_quotes'))
+  assert.equal(r.ok,true)
+  assert.equal(r.analysis.evidence.length,3)
+  assert.equal(r.analysis.settlement_quotes,undefined)
+  assert.deepEqual(r.linkedFields,[])
+})
+
+test('no inferred evidence for a partial group, hypothetical, contradiction or invented quote',async()=>{
+  for(const text of ['Only one friend reimbursed me by Sunday.', 'Not everyone reimbursed me by Sunday.', 'Everyone reimbursed me by Sunday except one.', 'Everyone reimbursed me by Sunday. One transfer bounced.', 'If everyone reimbursed me by Sunday, that would help.']){
+    const a=okSettlement(text,{evidence:[{field:'settlement.within_seven_days',text}]})
+    assert.equal((await analyseV2(text,{mockResponse:a})).status,422)
+  }
+  const bad=okSettlement(SYN.fast,{evidence:[]})
+  bad.settlement_quotes={payment_state:'A made up passage',scope:SYN.fast,within_seven_days:SYN.fast}
+  assert.equal((await analyseV2(SYN.fast,{mockResponse:bad})).status,422)
+})

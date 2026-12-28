@@ -119,13 +119,13 @@ function V2View({ result }) {
         <Row label="Sentiment" value={a.discovery?.sentiment} />
         <Row label="How severe" value={a.discovery?.severity} />
       </Section>
-      <Section title="Quotes the AI used">
+      <Section title="Supporting excerpts">
         {(a.evidence || []).length === 0 ? (
           <p className="body">No quote snippets returned.</p>
         ) : (
           a.evidence.map((e, i) => (
             <blockquote key={i}>
-              <small>{e.field}</small>
+              <small>{e.field}{result.linkedFields?.includes(e.field) ? ' · linked by the app' : ''}</small>
               <br />“{e.text}”
             </blockquote>
           ))

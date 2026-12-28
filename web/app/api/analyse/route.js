@@ -98,6 +98,7 @@ export async function POST(req) {
   return Response.json({
     analysis: result.analysis,
     analysis_v1: result.analysis_v1,
+    linkedFields: result.linkedFields,
     model: result.model,
     promptVersion: result.promptVersion,
     schemaVersion: result.schemaVersion,

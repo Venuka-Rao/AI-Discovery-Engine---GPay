@@ -41,7 +41,52 @@ function responseSchema(source) {
   props.text.enum = [...new Set([source, ...choices])].slice(0, 16)
   props.field.enum = ['relevance','context','journey','settlement','discovery','review']
     .flatMap(section => Object.keys(contract.properties[section].properties).map(key => section + '.' + key))
+  // Required slots prevent a variable-length array from silently dropping claims.
+  // An empty string lets the model abstain. The public V2 contract stays unchanged.
+  const fields = ['payment_state', 'scope', 'within_seven_days']
+  contract.required.push('settlement_quotes')
+  contract.properties.settlement_quotes = {
+    type:'object', additionalProperties:false, required:fields,
+    properties:Object.fromEntries(fields.map(field=>[field,{
+      type:'string', enum:['', ...props.text.enum],
+      description:'Copy the excerpt supporting settlement.'+field+'. Reuse an excerpt for multiple fields. Use an empty string when unsupported.'
+    }]))
+  }
   return contract
+}
+
+function collectQuotes(raw,source) {
+  if (!Array.isArray(raw?.evidence)) return []
+  const slots=raw.settlement_quotes
+  if (source.length<=240 && slots && typeof slots==='object' && !Array.isArray(slots)) {
+    for (const key of ['payment_state','scope','within_seven_days']) {
+      const text=slots[key]
+      const field='settlement.'+key
+      if (text && !raw.evidence.some(e=>e?.field===field && e.text===text))
+        raw.evidence.push({field,text})
+    }
+    delete raw.settlement_quotes
+  }
+  // Reuse a directly stated group repayment only when the model already
+  // cited the timeline. Never infer the timing, method or any field value.
+  const s=raw.settlement
+  if (s?.scope!=='group'||s.payment_state!=='paid'||s.partial_settlement==='yes'||
+      s.disputed==='yes'||s.external_payment==='yes'||s.recording_state==='open'||
+      !raw.evidence.some(e=>e?.field==='settlement.within_seven_days'&&
+        typeof e.text==='string'&&source.includes(e.text))) return []
+  const parts=source.split(/(?<=[.!])\s+/u)
+  if (parts.length>2 || (parts.length===2 &&
+    !/^(we|i) (added|logged|entered|recorded) (the |a )?[\p{L} -]{0,45}(bill|expense|split)( on \w+)?[.!]$/iu.test(parts[0]))) return []
+  const text=parts.at(-1)
+  if (!/^(everyone|everybody|all participants|all members) (reimbursed me|paid me back|repaid me|paid their (share|shares))( (by|on) (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday))?[.!]?$/i.test(text)) return []
+  const linked=[]
+  for(const field of ['settlement.payment_state','settlement.scope']){
+    if(!raw.evidence.some(e=>e?.field===field)){
+      raw.evidence.push({field,text})
+      linked.push(field)
+    }
+  }
+  return linked
 }
 
 function rejectionMessage(errors) {
@@ -157,6 +202,7 @@ export async function analyseV2(text, options = {}) {
     return { ok: false, status: 502, error: 'Timeout or unreadable model output. No result saved.' }
   }
 
+  const linkedFields=collectQuotes(raw,prepared)
   raw = coerceEmptyStringsToUnknown(raw)
   const checked = validateAnalysis(raw, prepared)
   if (!checked.ok) {
@@ -183,6 +229,7 @@ export async function analyseV2(text, options = {}) {
     timestamp: new Date().toISOString(),
     tokens: usage,
     analysis: raw,
+    linkedFields,
     language_hint,
     synthetic: Boolean(options.synthetic)
   }
