@@ -72,56 +72,56 @@ function V2View({ result }) {
   if (!a) return null
   return (
     <div className="v2-grid">
-      <Section title="Relevance">
-        <Row label="Classification" value={a.relevance?.classification} />
-        <Row label="Evidence type" value={a.relevance?.evidence_type} />
+      <Section title="Is this on-topic?">
+        <Row label="Verdict" value={a.relevance?.classification} />
+        <Row label="Kind of evidence" value={a.relevance?.evidence_type} />
         <Row label="Language" value={a.relevance?.language} />
-        <Row label="Product mentioned" value={a.relevance?.product_mentioned} />
-        <Row label="First-hand" value={a.relevance?.firsthand} />
+        <Row label="App mentioned" value={a.relevance?.product_mentioned} />
+        <Row label="First-hand experience?" value={a.relevance?.firsthand} />
         <p className="body">{a.relevance?.explanation}</p>
       </Section>
-      <Section title="User context">
+      <Section title="Who and what">
         <Row label="Role" value={a.context?.role} />
         <Row label="Group type" value={a.context?.group_type} />
         <Row label="Group size" value={a.context?.group_size} />
         <Row label="Relationship" value={a.context?.relationship_context} />
-        <Row label="Expense" value={a.context?.expense_category} />
+        <Row label="Expense type" value={a.context?.expense_category} />
         <Row
           label="Amount"
           value={[a.context?.expense_amount, a.context?.currency].filter(Boolean).join(' ')}
         />
       </Section>
-      <Section title="Settlement journey">
-        <Row label="Motivation" value={a.journey?.creation_motivation} />
-        <Row label="Expected" value={a.journey?.expected_outcome} />
-        <Row label="Actual behaviour" value={a.journey?.actual_behaviour} />
-        <Row label="Payment method" value={a.journey?.payment_method} />
+      <Section title="How they tried to settle">
+        <Row label="Why they started" value={a.journey?.creation_motivation} />
+        <Row label="What they expected" value={a.journey?.expected_outcome} />
+        <Row label="What they actually did" value={a.journey?.actual_behaviour} />
+        <Row label="How they paid" value={a.journey?.payment_method} />
         <Row label="Workaround" value={a.journey?.workaround} />
       </Section>
-      <Section title="Settlement behaviour">
-        <Row label="Scope" value={a.settlement?.scope} />
+      <Section title="Did money move?">
+        <Row label="Whose share" value={a.settlement?.scope} />
         <Row label="Payment status" value={a.settlement?.payment_state} />
-        <Row label="Recording status" value={a.settlement?.recording_state} />
-        <Row label="Within 7 days" value={a.settlement?.within_seven_days} />
-        <Row label="Delay reasons" value={a.settlement?.delay_reasons} />
-        <Row label="Quick reasons" value={a.settlement?.quick_reasons} />
+        <Row label="Logged in an app?" value={a.settlement?.recording_state} />
+        <Row label="Within ~7 days?" value={a.settlement?.within_seven_days} />
+        <Row label="Why it was slow" value={a.settlement?.delay_reasons} />
+        <Row label="Why it was quick" value={a.settlement?.quick_reasons} />
       </Section>
-      <Section title="Pain points and behavioural insights">
-        <Row label="Primary theme" value={a.discovery?.primary_theme} />
+      <Section title="What we can learn">
+        <Row label="Main theme" value={a.discovery?.primary_theme} />
         <Row label="Pain points" value={a.discovery?.pain_points} />
         <Row label="Motivations" value={a.discovery?.motivations} />
-        <Row label="Functional barriers" value={a.discovery?.functional_barriers} />
-        <Row label="Behavioural barriers" value={a.discovery?.behavioural_barriers} />
+        <Row label="Product / UX blockers" value={a.discovery?.functional_barriers} />
+        <Row label="People / social blockers" value={a.discovery?.behavioural_barriers} />
         <Row label="Unmet needs" value={a.discovery?.unmet_needs} />
-        <Row label="Root-cause hypothesis" value={a.discovery?.root_cause_hypothesis} />
+        <Row label="Possible root cause" value={a.discovery?.root_cause_hypothesis} />
       </Section>
-      <Section title="Sentiment">
+      <Section title="Tone">
         <Row label="Sentiment" value={a.discovery?.sentiment} />
-        <Row label="Severity" value={a.discovery?.severity} />
+        <Row label="How severe" value={a.discovery?.severity} />
       </Section>
-      <Section title="Supporting evidence">
+      <Section title="Quotes the AI used">
         {(a.evidence || []).length === 0 ? (
-          <p className="body">No evidence spans returned.</p>
+          <p className="body">No quote snippets returned.</p>
         ) : (
           a.evidence.map((e, i) => (
             <blockquote key={i}>
@@ -131,12 +131,12 @@ function V2View({ result }) {
           ))
         )}
       </Section>
-      <Section title="Confidence and uncertainty">
+      <Section title="How sure is the AI?">
         <Row label="Confidence" value={a.review?.confidence} />
-        <Row label="Reason" value={a.review?.confidence_reason} />
-        <Row label="Missing information" value={a.review?.missing_information} />
+        <Row label="Why" value={a.review?.confidence_reason} />
+        <Row label="What’s missing" value={a.review?.missing_information} />
         <Row label="Contradictions" value={a.review?.contradictory_information} />
-        <Row label="Human review" value={a.review?.requires_human_review} />
+        <Row label="Needs a human look?" value={a.review?.requires_human_review} />
         <Row label="Uncertainty flags" value={a.review?.uncertainty_flags} />
       </Section>
     </div>
@@ -171,9 +171,9 @@ export default function LiveAnalyseView() {
   return (
     <div>
       <p className="body" style={{ marginTop: 8 }}>
-        Public visitors can analyse one anonymised observation at a time. No login or passcode. The server holds
-        the Groq key and applies rate and daily free-quota limits. Historical coded evidence stays available even
-        when live AI is temporarily off. Bulk research processing is not available here.
+        Paste one anonymised comment and see how the AI structures it. No login or passcode. The API key stays on the
+        server; free-tier limits apply. If live AI is busy or offline, the rest of the research site still works. Bulk
+        processing is not available here.
       </p>
 
       <div className="line">
@@ -195,13 +195,13 @@ export default function LiveAnalyseView() {
 
       <section className="card">
         <label htmlFor="live-feedback" className="title-section">
-          Feedback text
+          Paste a comment
         </label>
         <textarea
           id="live-feedback"
           maxLength={1200}
           disabled={busy}
-          placeholder="Paste anonymised feedback (8–1,200 characters)"
+          placeholder="Paste one anonymised comment (8–1,200 characters)"
           value={text}
           onChange={(e) => {
             setText(e.target.value)
@@ -214,7 +214,7 @@ export default function LiveAnalyseView() {
             Clear
           </button>
           <button type="button" className="primary" disabled={!safe(text) || busy} onClick={analyse}>
-            {busy ? 'Analysing…' : 'Analyse'}
+            {busy ? 'Working…' : 'Run AI'}
           </button>
         </div>
         {busy ? (
@@ -231,27 +231,30 @@ export default function LiveAnalyseView() {
           {result.error ? (
             <p className="error-banner">
               {result.error}
-              {result.quarantined ? ' · Output quarantined for review.' : ''}
-              {result.quota_exhausted ? ' · Live AI temporarily unavailable.' : ''}
-              {result.contractVersion ? ` · contract ${result.contractVersion}` : ''}
+              {result.quarantined ? ' · Result held for review (possible invented quote).' : ''}
+              {result.quota_exhausted ? ' · Live AI is temporarily unavailable (free-tier limit).' : ''}
+              {result.contractVersion ? ` · format ${result.contractVersion}` : ''}
             </p>
           ) : (
             <>
               <p className="meta-line">
-                Contract {result.contractVersion || 'v2'} · prompt {result.promptVersion || '?'} · schema{' '}
-                {result.schemaVersion || '?'} · model {result.model || '?'}
-                {result.synthetic ? ' · synthetic fixture label' : ''}
+                Format {result.contractVersion || 'v2'} · model {result.model || '?'}
+                {result.synthetic ? ' · marked as a test run' : ''}
               </p>
-              {result.analysis?.relevance ? <V2View result={result} /> : <p className="body">No structured analysis returned.</p>}
+              {result.analysis?.relevance ? (
+                <V2View result={result} />
+              ) : (
+                <p className="body">The AI did not return a usable structure.</p>
+              )}
             </>
           )}
           <details open={showRaw} onToggle={(e) => setRaw(e.target.open)}>
-            <summary>Raw JSON</summary>
+            <summary>Show technical details (JSON)</summary>
             <pre>{JSON.stringify(result, null, 2)}</pre>
           </details>
           {result.analysis && !result.error ? (
             <button type="button" onClick={() => downloadCsv(result)}>
-              Export V1-compatible CSV
+              Download spreadsheet (CSV)
             </button>
           ) : null}
         </article>

@@ -68,16 +68,17 @@ export default function SegmentsView({ insights }) {
   return (
     <div>
       <p className="body" style={{ marginTop: 8 }}>
-        Segment charts use known values only. Unknowns are preserved and excluded from denominators.
+        Break the feedback down by role, group type, product, and settlement behaviour. If we do not know a field, we
+        leave it as unknown — we do not invent it.
       </p>
 
       <div className="line">
-        <select aria-label="Badge" value={badge} onChange={(e) => setBadge(e.target.value)}>
-          <option value="all">All badges</option>
-          <option value="historical">Historical</option>
+        <select aria-label="Evidence type" value={badge} onChange={(e) => setBadge(e.target.value)}>
+          <option value="all">All evidence types</option>
+          <option value="historical">Hand-reviewed</option>
           <option value="live">Live AI</option>
-          <option value="partial">Partial</option>
-          <option value="synthetic">Synthetic</option>
+          <option value="partial">Incomplete AI</option>
+          <option value="synthetic">Test example</option>
         </select>
         {sources.length ? (
           <select aria-label="Source" value={source} onChange={(e) => setSource(e.target.value)}>
@@ -136,69 +137,75 @@ export default function SegmentsView({ insights }) {
       <div className="grid-2">
         {hasKnown(metrics.segments?.role) ? (
           <HBarChart
-            title="User role (live)"
+            title="Who was speaking (live AI pilot)"
             items={bucketToItems(metrics.segments.role)}
             denominator={bucketDenom(metrics.segments.role)}
           />
         ) : (
           <section className="card">
-            <h2 className="title-section">User role (live)</h2>
-            <div className="empty-state">No known role values in this slice.</div>
+            <h2 className="title-section">Who was speaking (live AI pilot)</h2>
+            <div className="empty-state">Not enough clear roles in this small pilot yet.</div>
           </section>
         )}
         {hasKnown(metrics.segments?.group_type) ? (
           <HBarChart
-            title="Group type (live)"
+            title="What kind of group (live AI pilot)"
             items={bucketToItems(metrics.segments.group_type)}
             denominator={bucketDenom(metrics.segments.group_type)}
           />
         ) : (
           <section className="card">
-            <h2 className="title-section">Group type (live)</h2>
-            <div className="empty-state">No known group-type values in this slice.</div>
+            <h2 className="title-section">What kind of group (live AI pilot)</h2>
+            <div className="empty-state">Not enough clear group types in this small pilot yet.</div>
           </section>
         )}
       </div>
 
       <div className="grid-2">
         <HBarChart
-          title="Google Pay vs competitor markers (historical)"
+          title="Google Pay vs other apps (hand-reviewed)"
           items={bucketToItems(histProduct)}
           denominator={bucketDenom(histProduct)}
-          note="Context markers from published summaries — not a population rate."
+          note="Mentions we labelled in summaries — not a market-share figure."
         />
         <HBarChart
-          title="Product mentioned (live AI)"
+          title="App mentioned (live AI pilot)"
           items={bucketToItems(liveProduct)}
           denominator={bucketDenom(liveProduct)}
         />
       </div>
 
       <StackedBarChart
-        title="Product context · historical vs live counts"
+        title="App mentions · hand-reviewed vs live AI"
         categories={stackCats}
         series={stackSeries}
-        note="Counts of labelled markers only; many rows remain unknown."
+        note="Only labelled mentions. Many comments never name an app."
       />
 
       <section className="card">
-        <h2 className="title-section">Quick versus delayed settlement</h2>
-        <p className="body">{quick.note || 'Among records with known within_seven_days only.'}</p>
+        <h2 className="title-section">Paid back quickly vs slowly</h2>
         <p className="body">
-          Quick: <strong>{quick.quick?.n ?? 0}</strong> / denom {quick.quick?.denominator ?? 0} · Delayed:{' '}
-          <strong>{quick.delayed?.n ?? 0}</strong> · Unknown excluded:{' '}
+          {quick.note || 'Only comments where we could tell if money moved within about a week.'}
+        </p>
+        <p className="body">
+          Quick: <strong>{quick.quick?.n ?? 0}</strong> of {quick.quick?.denominator ?? 0} · Slow:{' '}
+          <strong>{quick.delayed?.n ?? 0}</strong> · Unknown left out:{' '}
           {settlement.within_seven_days?.unknown_excluded ?? '—'}
         </p>
         <p className="meta-line">
-          Live pilot payment_state known values are sparse; successful experiences remain visible in historical Timing
-          positives where coded.
+          The live pilot rarely says whether payment finished. Clearer “paid on time” stories show up more in the
+          hand-reviewed Timing examples.
         </p>
       </section>
 
-      <HBarChart title="Payment state (live)" items={bucketToItems(settlement.payment_state)} denominator={bucketDenom(settlement.payment_state)} />
+      <HBarChart
+        title="Payment status (live AI pilot)"
+        items={bucketToItems(settlement.payment_state)}
+        denominator={bucketDenom(settlement.payment_state)}
+      />
 
       <section className="card">
-        <h2 className="title-section">Filtered evidence sample</h2>
+        <h2 className="title-section">Examples matching your filters</h2>
         {filtered.slice(0, 12).map((r) => (
           <article key={r.record_id + r.badge} style={{ marginBottom: 12 }}>
             <div className="line" style={{ margin: 0 }}>

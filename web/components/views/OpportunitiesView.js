@@ -19,20 +19,21 @@ export default function OpportunitiesView({ insights }) {
   return (
     <div>
       <p className="body" style={{ marginTop: 8 }}>
-        Scores use PRD weights. Missing dimensions stay <strong>unranked</strong> — rankings are investigation
-        priorities, not predicted business uplift.
+        Ideas worth investigating next. A score only appears when we have enough evidence on every scoring factor. No
+        score = <strong>not ranked yet</strong> (not “bad”). Scores guide research priority — they do not promise
+        revenue or conversion lift.
       </p>
 
       <div className="grid-2" style={{ marginTop: 16 }}>
-        <OpportunityMatrix title="Ranked opportunity matrix" opportunities={opportunities} />
+        <OpportunityMatrix title="Where scored ideas sit" opportunities={opportunities} />
         <section className="card">
-          <h2 className="title-section">Coverage</h2>
+          <h2 className="title-section">At a glance</h2>
           <p className="kpi-value">{ranked.length}</p>
-          <p className="caption">Ranked</p>
+          <p className="caption">Scored for priority</p>
           <p className="kpi-value" style={{ marginTop: 12 }}>
             {unranked.length}
           </p>
-          <p className="caption">Unranked (incomplete scores)</p>
+          <p className="caption">Not scored yet (missing evidence)</p>
         </section>
       </div>
 
@@ -42,43 +43,46 @@ export default function OpportunitiesView({ insights }) {
             <h2 className="title-section">
               {o.opportunity_id} · {o.title}
             </h2>
-            <p className="meta-line">Priority index {o.priority_index}</p>
-            <p className="caption">Observation</p>
+            <p className="meta-line">Priority score {o.priority_index}</p>
+            <p className="caption">What we saw</p>
             <p className="body">{o.observation}</p>
-            <p className="caption">Hypothesis</p>
+            <p className="caption">What we think it might mean</p>
             <p className="body">{o.hypothesis}</p>
             {o.root_cause_hypothesis ? (
               <>
-                <p className="caption">Root-cause hypothesis</p>
+                <p className="caption">Possible root cause</p>
                 <p className="body">{o.root_cause_hypothesis}</p>
               </>
             ) : null}
             <p className="meta-line">
-              Frequency {o.scores?.frequency ?? '—'} · Severity {o.scores?.severity ?? '—'} · Confidence{' '}
+              How often {o.scores?.frequency ?? '—'} · How painful {o.scores?.severity ?? '—'} · How sure we are{' '}
               {o.scores?.confidence ?? '—'}
             </p>
             <button type="button" className="linkish" onClick={() => setSelectedIds(o.supporting_ids || [])}>
-              Show supporting IDs ({(o.supporting_ids || []).length})
+              Show quotes behind this ({(o.supporting_ids || []).length})
             </button>
           </article>
         ))}
       </div>
 
-      <h2 className="title-section">Unranked opportunities</h2>
+      <h2 className="title-section">Ideas not scored yet</h2>
       <div className="grid-2">
         {unranked.map((o) => (
           <article key={o.opportunity_id} className="card opp-unranked">
             <h3 className="title-section">
               {o.opportunity_id} · {o.title}
             </h3>
-            <p className="meta-line">Unranked — incomplete scoring dimensions</p>
-            <p className="caption">Observation</p>
+            <p className="meta-line">Needs more evidence before we can score it</p>
+            <p className="caption">What we saw</p>
             <p className="body">{o.observation}</p>
-            <p className="caption">Hypothesis</p>
+            <p className="caption">What we think it might mean</p>
             <p className="body">{o.hypothesis}</p>
-            <p className="meta-line">Research gap: {o.research_gap || o.falsifying_question || 'Complete metric_link and related scores before ranking.'}</p>
+            <p className="meta-line">
+              Still to fill in:{' '}
+              {o.research_gap || o.falsifying_question || 'Link to a clear success metric, then finish the remaining scores.'}
+            </p>
             <button type="button" className="linkish" onClick={() => setSelectedIds(o.supporting_ids || [])}>
-              Supporting IDs ({(o.supporting_ids || []).length})
+              Quotes behind this ({(o.supporting_ids || []).length})
             </button>
           </article>
         ))}

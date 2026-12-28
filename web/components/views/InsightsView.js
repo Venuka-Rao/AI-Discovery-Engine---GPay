@@ -29,19 +29,19 @@ export default function InsightsView({ insights }) {
   return (
     <div>
       <p className="body" style={{ marginTop: 8 }}>
-        Themes and pain points from historical coding plus the approved live pilot. Labels mark{' '}
-        <strong>observations</strong> separately from <strong>hypotheses</strong> on opportunity cards.
+        What people keep talking about: themes, motivations, barriers, and pain points. On opportunity cards we
+        separate <strong>what we saw</strong> from <strong>what we think it might mean</strong>.
       </p>
 
       <div className="grid-2" style={{ marginTop: 16 }}>
         <HBarChart
-          title="Sentiment distribution"
+          title="How people felt"
           items={sentimentItems}
           denominator={metrics.sentiment?.combined?.known_denominator}
-          note="Unknowns excluded from known percentages."
+          note="Only records with a clear sentiment. Unknowns are left out of the %."
         />
         <section className="card">
-          <h2 className="title-section">Emerging themes</h2>
+          <h2 className="title-section">Themes we found</h2>
           <ul className="theme-list">
             {themes.map((t) => (
               <li key={t.theme_id}>
@@ -60,9 +60,9 @@ export default function InsightsView({ insights }) {
 
       <div className="grid-2">
         <section className="card">
-          <h2 className="title-section">User motivations</h2>
+          <h2 className="title-section">Why people use these tools</h2>
           {motivations.length === 0 ? (
-            <div className="empty-state">No known motivation labels in the live slice.</div>
+            <div className="empty-state">Not enough clear motivations in the small live pilot yet.</div>
           ) : (
             <ul>
               {motivations.slice(0, 10).map(([k, v]) => (
@@ -77,9 +77,9 @@ export default function InsightsView({ insights }) {
           )}
         </section>
         <section className="card">
-          <h2 className="title-section">Barriers</h2>
+          <h2 className="title-section">What gets in the way</h2>
           <h3 className="title-section" style={{ fontSize: '0.95rem' }}>
-            Functional
+            Product / UX issues
           </h3>
           <ul>
             {functional.map(([k, v]) => (
@@ -92,7 +92,7 @@ export default function InsightsView({ insights }) {
             ))}
           </ul>
           <h3 className="title-section" style={{ fontSize: '0.95rem' }}>
-            Behavioural
+            People / social issues
           </h3>
           <ul>
             {behavioural.map(([k, v]) => (
@@ -108,7 +108,7 @@ export default function InsightsView({ insights }) {
       </div>
 
       <section className="card">
-        <h2 className="title-section">Pain point identification</h2>
+        <h2 className="title-section">Specific pain points (with quotes)</h2>
         <ul className="theme-list">
           {pain.slice(0, 20).map((p) => (
             <li key={p.record_id + p.label}>

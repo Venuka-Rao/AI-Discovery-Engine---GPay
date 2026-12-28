@@ -3,12 +3,17 @@
 import Badge from '../Badge.js'
 import DoughnutChart from '../charts/DoughnutChart.js'
 import FunnelChart from '../charts/FunnelChart.js'
-import HBarChart, { bucketToItems } from '../charts/HBarChart.js'
+import HBarChart from '../charts/HBarChart.js'
+
+const PLAIN_WARNINGS = [
+  'Missing dates are treated as “unknown” — we never guess settlement speed.',
+  'Complaints are not the same as Google Pay’s real settlement success rate.',
+  'The live AI sample is a small pilot, not the full set of candidates.',
+]
 
 export default function OverviewView({ stats, insights }) {
   const meta = insights?.meta || {}
   const metrics = insights?.metrics || {}
-  const funnel = metrics.funnel || {}
   const themes = insights?.themes || []
   const pain = (metrics.pain_points || []).slice(0, 5)
   const ranked = (insights?.opportunities || []).filter((o) => o.ranked)
@@ -20,12 +25,12 @@ export default function OverviewView({ stats, insights }) {
     .map(([label, value]) => ({ label, value: Number(value) || 0 }))
 
   const funnelSteps = [
-    { label: 'Collected (published stats)', value: Number(stats?.total) || 0 },
-    { label: 'Cleaned', value: Number(stats?.clean) || 0 },
-    { label: 'Relevant candidates', value: Number(stats?.candidates) || 0 },
-    { label: 'Historical coded sample', value: Number(meta.historical_n) || Number(stats?.selected) || 0 },
+    { label: 'All feedback gathered', value: Number(stats?.total) || 0 },
+    { label: 'After cleaning noise', value: Number(stats?.clean) || 0 },
+    { label: 'About shared expenses', value: Number(stats?.candidates) || 0 },
+    { label: 'Human-reviewed sample', value: Number(meta.historical_n) || Number(stats?.selected) || 0 },
     {
-      label: 'Live AI analysed (approved pilot)',
+      label: 'Checked with live AI (pilot)',
       value: (Number(meta.live_n) || 0) + (Number(meta.partial_n) || 0),
     },
   ]
@@ -41,48 +46,50 @@ export default function OverviewView({ stats, insights }) {
   return (
     <div>
       <p className="body" style={{ marginTop: 8, maxWidth: 52 * 16 }}>
-        What happens between adding a bill and settling the final share? KPIs below use published research
-        artefacts only — not fabricated rates.
+        Simple question: after someone adds a shared bill, how hard is it to get everyone paid up?
+        This page shows what we found from real public feedback — not made-up numbers.
       </p>
 
       <div className="kpi-grid" style={{ marginTop: 16 }}>
         <div className="kpi-card">
-          <div className="label">Collected records</div>
+          <div className="label">Feedback we collected</div>
           <div className="kpi-value">{(stats?.total || 0).toLocaleString('en-IN')}</div>
         </div>
         <div className="kpi-card">
-          <div className="label">Cleaned</div>
+          <div className="label">Usable after cleaning</div>
           <div className="kpi-value">{(stats?.clean || 0).toLocaleString('en-IN')}</div>
         </div>
         <div className="kpi-card">
-          <div className="label">Relevant candidates</div>
+          <div className="label">About splitting / settling</div>
           <div className="kpi-value">{(stats?.candidates || 0).toLocaleString('en-IN')}</div>
         </div>
         <div className="kpi-card">
-          <div className="label">AI-analysed (live pilot)</div>
+          <div className="label">Run through live AI (pilot)</div>
           <div className="kpi-value">
             {((meta.live_n || 0) + (meta.partial_n || 0)).toLocaleString('en-IN')}
           </div>
           <p className="caption">
-            <Badge kind="live" /> {meta.live_n || 0} · <Badge kind="partial" /> {meta.partial_n || 0}
+            <Badge kind="live" /> clear {meta.live_n || 0} · <Badge kind="partial" /> incomplete{' '}
+            {meta.partial_n || 0}
           </p>
         </div>
         <div className="kpi-card">
-          <div className="label">Theme clusters</div>
+          <div className="label">Themes we grouped</div>
           <div className="kpi-value">{(meta.themes || themes.length || 0).toLocaleString('en-IN')}</div>
         </div>
         <div className="kpi-card">
-          <div className="label">Opportunity areas</div>
+          <div className="label">Opportunity ideas</div>
           <div className="kpi-value">
             {((meta.opportunities_ranked || 0) + (meta.opportunities_unranked || 0)).toLocaleString('en-IN')}
           </div>
           <p className="caption">
-            Ranked {meta.opportunities_ranked || 0} · Unranked {meta.opportunities_unranked || 0}
+            {meta.opportunities_ranked || 0} scored for priority · {meta.opportunities_unranked || 0} still need more
+            evidence
           </p>
         </div>
       </div>
 
-      {(meta.warnings || []).map((w) => (
+      {PLAIN_WARNINGS.map((w) => (
         <p className="warn" key={w}>
           {w}
         </p>
@@ -90,26 +97,30 @@ export default function OverviewView({ stats, insights }) {
 
       <div className="grid-2">
         <FunnelChart
-          title="Research processing funnel"
-          note={funnel.note || 'Local SQLite funnel counts for approved live analysis; stats KPIs from published snapshot.'}
+          title="How the research was narrowed"
+          note="We start wide, then keep only feedback that is usable and on-topic."
           steps={funnelSteps}
         />
-        <DoughnutChart title="Source distribution (collected)" items={sourceItems} note="From published stats.json corpus mix." />
+        <DoughnutChart
+          title="Where the feedback came from"
+          items={sourceItems}
+          note="Mix of app reviews, Reddit, and YouTube."
+        />
       </div>
 
       <div className="grid-2">
         <DoughnutChart
-          title="Sentiment (known only)"
+          title="How people felt (when we can tell)"
           items={sentimentItems}
-          note={`Unknown excluded. Known denom ${metrics.sentiment?.combined?.known_denominator ?? '—'}.`}
+          note={`Based on ${metrics.sentiment?.combined?.known_denominator ?? '—'} records with a clear sentiment. “Unknown” is left out of the %.`}
         />
-        <HBarChart title="Top themes by support count" items={themeItems} />
+        <HBarChart title="Biggest themes (by how often they show up)" items={themeItems} />
       </div>
 
       <section className="card">
-        <h2 className="title-section">Top pain points (live / partial sample)</h2>
+        <h2 className="title-section">Top pain points from the AI pilot</h2>
         {pain.length === 0 ? (
-          <div className="empty-state">No pain-point rows in the published pilot slice.</div>
+          <div className="empty-state">No pain points in this small pilot yet.</div>
         ) : (
           <ul className="theme-list">
             {pain.map((p) => (
@@ -125,16 +136,19 @@ export default function OverviewView({ stats, insights }) {
       </section>
 
       <section className="card">
-        <h2 className="title-section">Priority opportunity (ranked only)</h2>
+        <h2 className="title-section">Top opportunity to investigate next</h2>
         {ranked.length === 0 ? (
-          <div className="empty-state">No fully scored opportunities yet.</div>
+          <div className="empty-state">Nothing fully scored yet — see Opportunity ideas for the full list.</div>
         ) : (
           ranked.map((o) => (
             <div key={o.opportunity_id} className="opp-ranked" style={{ paddingLeft: 12, marginBottom: 12 }}>
               <strong>
-                {o.opportunity_id} · {o.title}
+                {o.title} ({o.opportunity_id})
               </strong>
-              <p className="meta-line">Priority index {o.priority_index} · observation vs hypothesis kept separate in Opportunity discovery.</p>
+              <p className="meta-line">
+                Priority score {o.priority_index} / 100 · this is “what to dig into next”, not a promise of business
+                impact
+              </p>
               <p className="body">{o.observation}</p>
             </div>
           ))
@@ -142,8 +156,8 @@ export default function OverviewView({ stats, insights }) {
       </section>
 
       <p className="caption">
-        Historical coded sample: {meta.historical_n || 0}. Synthetic published: {meta.synthetic_n || 0}. Live pilot is
-        exploratory — not the full candidate pool.
+        Human-reviewed sample on the site: {meta.historical_n || 0} examples. Live AI pilot is a first look only —{' '}
+        {913} candidates are still waiting for approval before more AI runs.
       </p>
     </div>
   )

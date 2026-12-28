@@ -5,12 +5,12 @@ import ThemeMenu from './ThemeMenu.js'
 
 export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
-  { id: 'insights', label: 'Research insights', icon: 'insights' },
-  { id: 'segments', label: 'Behavioural segmentation', icon: 'groups' },
-  { id: 'opportunities', label: 'Opportunity discovery', icon: 'flag' },
-  { id: 'evidence', label: 'Evidence explorer', icon: 'manage_search' },
-  { id: 'live', label: 'Live AI analysis', icon: 'smart_toy' },
-  { id: 'method', label: 'Methodology', icon: 'menu_book' },
+  { id: 'insights', label: 'What we heard', icon: 'insights' },
+  { id: 'segments', label: 'Who said it', icon: 'groups' },
+  { id: 'opportunities', label: 'Opportunity ideas', icon: 'flag' },
+  { id: 'evidence', label: 'Read the evidence', icon: 'manage_search' },
+  { id: 'live', label: 'Try live AI', icon: 'smart_toy' },
+  { id: 'method', label: 'How we did this', icon: 'menu_book' },
 ]
 
 export default function AppShell({ pageId, onNavigate, children }) {
@@ -38,7 +38,7 @@ export default function AppShell({ pageId, onNavigate, children }) {
         </button>
         <div className="app-header-brand">
           <span className="eyebrow">Shared expense discovery</span>
-          <span className="disclaimer">Research prototype · not an official Google product</span>
+          <span className="disclaimer">Student research prototype · not an official Google product</span>
         </div>
         <span className="app-header-page">{current.label}</span>
         <div className="app-header-spacer" />

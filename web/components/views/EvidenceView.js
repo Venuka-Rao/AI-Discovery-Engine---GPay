@@ -77,9 +77,9 @@ export default function EvidenceView({ evidenceRows, insights, stats }) {
   return (
     <div>
       <p className="body" style={{ marginTop: 8 }}>
-        Published evidence only ({list.length.toLocaleString('en-IN')} rows). Selected examples from{' '}
-        {(stats?.total || 0).toLocaleString('en-IN')} collected records — counts describe the selection, not a
-        seven-day settlement rate. Private archives and human labels are not exposed here.
+        Browse the published examples ({list.length.toLocaleString('en-IN')} rows) drawn from{' '}
+        {(stats?.total || 0).toLocaleString('en-IN')} collected records. Search, filter, and open the original post.
+        This is not a settlement success rate — and private research files stay offline.
       </p>
 
       <div className="line">
@@ -118,24 +118,24 @@ export default function EvidenceView({ evidenceRows, insights, stats }) {
 
       <div className="grid-2">
         <HBarChart
-          title="Theme frequency (in view)"
+          title="Themes in what you’re viewing"
           items={Object.entries(themeCounts)
             .map(([label, value]) => ({ label, value }))
             .sort((a, b) => b.value - a.value)
             .slice(0, 10)}
         />
         <DoughnutChart
-          title="Sentiment composition (in view)"
+          title="Sentiment in what you’re viewing"
           items={Object.entries(sentCounts).map(([label, value]) => ({ label, value }))}
         />
       </div>
 
       <div className="line">
         <h2 className="title-section" style={{ margin: 0 }}>
-          {shown.length.toLocaleString('en-IN')} of {list.length.toLocaleString('en-IN')} records
+          {shown.length.toLocaleString('en-IN')} of {list.length.toLocaleString('en-IN')} examples
         </h2>
         <button type="button" disabled={!shown.length} onClick={() => download(shown)}>
-          Export selection
+          Download this list
         </button>
       </div>
 

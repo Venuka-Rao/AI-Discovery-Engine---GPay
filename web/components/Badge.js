@@ -1,10 +1,10 @@
 'use client'
 
 const LABELS = {
-  historical: 'Historical',
+  historical: 'Hand-reviewed',
   live: 'Live AI',
-  partial: 'Partial',
-  synthetic: 'Synthetic'
+  partial: 'Incomplete AI',
+  synthetic: 'Test example',
 }
 
 export default function Badge({ kind }) {
