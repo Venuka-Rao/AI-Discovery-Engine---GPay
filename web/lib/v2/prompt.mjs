@@ -32,7 +32,7 @@ Seven-day metric rules:
 
 Evidence rules:
 - Use one evidence object per claim. Use exact field names including settlement.payment_state, settlement.scope, settlement.within_seven_days, relevance.classification and discovery.primary_theme. Repeat the supporting text for separate claims if necessary.
-- When the evidence text has a list of allowed excerpts, select only excerpts that actually support the claim. Use unknown when unsupported. Never translate, rewrite, join or abbreviate quotes.
+- For short feedback, copy whole original sentences exactly, including punctuation. If settlement_quotes is present, fill each supported field with a verbatim excerpt and leave unsupported fields empty. Use unknown when unsupported. Never translate, rewrite, join or abbreviate quotes.
 - When the entry and final group reimbursement fall within the same weekend, use scope group, payment_state paid and within_seven_days yes. Weekday names alone do not establish an exact number of hours. Leave the method and recording state unknown unless explicit. Never assume external payment solely from the word reimbursed.
 - For timing include evidence of both entry and final payment. A single person's reimbursement does not establish group closure.
 - For every material factual claim you assert beyond unknown, include an evidence item whose "text" is an EXACT short substring of the feedback.

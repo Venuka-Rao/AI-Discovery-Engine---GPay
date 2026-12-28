@@ -73,6 +73,8 @@ export async function POST(req) {
     return fail(result.error, result.status, {
       contractVersion: result.contractVersion,
       validationErrors: result.validationErrors,
+      providerStatus: result.providerStatus,
+      providerCategory: result.providerCategory,
       quarantined: result.quarantined,
       quota_exhausted: result.quota_exhausted
     })

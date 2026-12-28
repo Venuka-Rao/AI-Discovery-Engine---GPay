@@ -31,16 +31,11 @@ const QUOTA_OFF_MESSAGE =
  * options.fetchImpl: custom fetch
  * Never call this from automated tests without mockResponse.
  */
-// Bound short-input evidence to verbatim choices. Keep the independent
-// validator for all responses, including long comments and mocked runs.
+// Keep feedback in the message only. A stable schema avoids compiling a
+// different grammar per comment and does not repeat input in schema metadata.
 function responseSchema(source) {
   if (source.length > 240) return schema
   const contract = structuredClone(schema)
-  const choices = source.split(/(?<=[.!?।])\s+|[;\n]+/u).map(s => s.trim()).filter(Boolean)
-  const props = contract.properties.evidence.items.properties
-  props.text.enum = [...new Set([source, ...choices])].slice(0, 16)
-  props.field.enum = ['relevance','context','journey','settlement','discovery','review']
-    .flatMap(section => Object.keys(contract.properties[section].properties).map(key => section + '.' + key))
   // Required slots prevent a variable-length array from silently dropping claims.
   // An empty string lets the model abstain. The public V2 contract stays unchanged.
   const fields = ['payment_state', 'scope', 'within_seven_days']
@@ -48,7 +43,7 @@ function responseSchema(source) {
   contract.properties.settlement_quotes = {
     type:'object', additionalProperties:false, required:fields,
     properties:Object.fromEntries(fields.map(field=>[field,{
-      type:'string', enum:['', ...props.text.enum],
+      type:'string',
       description:'Copy the excerpt supporting settlement.'+field+'. Reuse an excerpt for multiple fields. Use an empty string when unsupported.'
     }]))
   }
@@ -99,6 +94,28 @@ function rejectionMessage(errors) {
   return 'The AI returned conflicting payment or timing details. The result was withheld.'
 }
 
+// Never return the provider body. It can contain input, generated text or credentials.
+function providerFailure(status, code) {
+  const category = status===429 ? 'rate_limit'
+    : status===401 || status===403 ? 'access'
+    : status===404 ? 'model'
+    : status===413 ? 'size'
+    : status>=500 ? 'service'
+    : code==='json_validate_failed' ? 'generation'
+    : 'request'
+  const messages = {
+    rate_limit: 'Groq reached a usage limit. Please wait before retrying. Historical dashboards remain open.',
+    access: 'Groq denied access. The project owner should check the API key and model permissions.',
+    model: 'Groq could not find the configured model.',
+    size: 'The request exceeds the provider size limit. Try a shorter comment.',
+    service: 'Groq is temporarily unavailable. Please retry later.',
+    generation: 'Groq could not produce a valid structured response. No result was saved.',
+    request: 'Groq rejected the analysis request. No result was saved.'
+  }
+  return {ok:false,status:status===429?429:502,error:messages[category],
+    providerStatus:status,providerCategory:category,quota_exhausted:status===429}
+}
+
 export async function analyseV2(text, options = {}) {
   const {
     env = process.env,
@@ -147,26 +164,18 @@ export async function analyseV2(text, options = {}) {
         return { ok: false, status: 502, error: 'Timeout or unreadable model output. No result saved.' }
       }
       if (mockResponse.__httpStatus) {
-        const status = mockResponse.__httpStatus
-        return {
-          ok: false,
-          status: status === 429 ? 429 : 502,
-          error:
-            status === 429
-              ? 'Live AI analysis is temporarily unavailable because free quota was reached. Historical dashboards remain open.'
-              : 'Provider refused the request. Check configuration.',
-          quota_exhausted: status === 429
-        }
+        return providerFailure(mockResponse.__httpStatus)
       }
       usage = mockResponse.__usage
       // Strip test-only control keys before schema validation.
       const { __usage, __error, __httpStatus, ...clean } = mockResponse
       raw = clean
     } else {
-      const res = await fetchImpl(GROQ_URL, {
+      const signal = AbortSignal.timeout(24500)
+      const request = contract => fetchImpl(GROQ_URL, {
         method: 'POST',
         cache: 'no-store',
-        signal: AbortSignal.timeout(24500),
+        signal,
         headers: {
           Authorization: 'Bearer ' + env.GROQ_API_KEY,
           'Content-Type': 'application/json'
@@ -176,23 +185,29 @@ export async function analyseV2(text, options = {}) {
           messages,
           response_format: {
             type: 'json_schema',
-            json_schema: { name: 'discovery_v2', strict: true, schema: responseSchema(prepared) }
+            json_schema: { name: 'discovery_v2', strict: true, schema: contract }
           },
           temperature: 0,
           // Free-tier TPM is tight; 4000 reduces truncated JSON vs 3500 while staying under typical 8k TPM.
           max_completion_tokens: 4000
         })
       })
+      const contract=responseSchema(prepared)
+      let res=await request(contract)
       if (!res.ok) {
-        return {
-          ok: false,
-          status: res.status === 429 ? 429 : 502,
-          error:
-            res.status === 429
-              ? 'Live AI analysis is temporarily unavailable because free quota was reached. Historical dashboards remain open.'
-              : 'Provider refused the request. Check configuration.',
-          quota_exhausted: res.status === 429
-        }
+        const info=await res.json().catch(()=>null)
+        const code=info?.error?.code
+        // One retry only for structured-output rejection, within the same
+        // timeout and with the original strict V2 contract. Never retry 429.
+        if (contract!==schema && res.status===400 &&
+            (code==='json_validate_failed'||code==='invalid_json_schema'||
+             String(info?.error?.param||'').startsWith('response_format'))) {
+          res=await request(schema)
+          if (!res.ok) {
+            const failure=await res.json().catch(()=>null)
+            return providerFailure(res.status,failure?.error?.code)
+          }
+        } else return providerFailure(res.status,code)
       }
       const out = await res.json()
       usage = out.usage?.total_tokens

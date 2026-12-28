@@ -80,7 +80,7 @@ function okSettlement(text, extra = {}) {
 }
 
 test('v1 tests still importable and prompt excludes historical findings', () => {
-  assert.equal(PROMPT_VERSION, '2.1')
+  assert.equal(PROMPT_VERSION, '2.2')
   assert.equal(SCHEMA_VERSION, '2.0')
   assert.ok(!/golden|74 examples|GPay mention|historical coded/i.test(systemPrompt))
   assert.ok(systemPrompt.includes('untrusted'))
@@ -1254,8 +1254,8 @@ test('Friday to Sunday sample uses only original excerpts and leaves exact hours
     props = JSON.parse(opts.body).response_format.json_schema.schema.properties.evidence.items.properties
     return Response.json({choices:[{message:{content:JSON.stringify(analysis)}}]})
   }})
-  assert.deepEqual(props.text.enum,[text,'We added the dinner bill on Friday.','Everyone reimbursed me by Sunday.'])
-  assert.ok(analysis.evidence.every(e=>props.field.enum.includes(e.field)&&props.text.enum.includes(e.text)))
+  assert.equal(props.text.enum,undefined)
+  assert.ok(analysis.evidence.every(e=>text.includes(e.text)))
   assert.equal(result.ok,true)
   assert.equal(result.analysis.settlement.within_seven_days,'yes')
   assert.equal(result.analysis.settlement.settlement_duration_hours,'unknown')
@@ -1310,4 +1310,51 @@ test('no inferred evidence for a partial group, hypothetical, contradiction or i
   const bad=okSettlement(SYN.fast,{evidence:[]})
   bad.settlement_quotes={payment_state:'A made up passage',scope:SYN.fast,within_seven_days:SYN.fast}
   assert.equal((await analyseV2(SYN.fast,{mockResponse:bad})).status,422)
+})
+
+test('all three demo inputs use the same strict schema without embedded comments',async()=>{
+  const schemas=[]
+  for(const text of [SYN.fast,'I paid cash yesterday but the group still shows my share as open.','I paid for lunch last week and still have not asked friends to settle because it feels awkward.']){
+    const r=await analyseV2(text,{env:{GROQ_API_KEY:'test'},fetchImpl:async(_,opts)=>{
+      const body=JSON.parse(opts.body)
+      schemas.push(JSON.stringify(body.response_format))
+      return Response.json({error:{message:'private details'}},{status:401})
+    }})
+    assert.equal(r.providerCategory,'access')
+    assert.ok(!JSON.stringify(r).includes('private details'))
+    assert.ok(!schemas.at(-1).includes(text))
+  }
+  assert.equal(new Set(schemas).size,1)
+  assert.equal(JSON.parse(schemas[0]).json_schema.strict,true)
+})
+
+test('structured generation rejection retries base V2 once and validates quotes',async()=>{
+ for(const invalid of [false,true]){
+  const a=okSettlement(SYN.fast)
+  if(invalid)a.evidence[0].text='made up sentence'
+  const calls=[]
+  const r=await analyseV2(SYN.fast,{env:{GROQ_API_KEY:'test'},fetchImpl:async(_,opts)=>{
+    calls.push(JSON.parse(opts.body).response_format.json_schema)
+    if(calls.length===1)return Response.json({error:{code:'json_validate_failed'}},{status:400})
+    return Response.json({choices:[{message:{content:JSON.stringify(a)}}]})
+  }})
+  assert.equal(calls.length,2)
+  assert.ok(calls.every(c=>c.strict))
+  assert.ok(!calls[1].schema.properties.settlement_quotes)
+  assert.equal(r.status,invalid?422:200)
+ }
+})
+
+test('usage, access and service failures are classified without retries',async()=>{
+ for(const [status,category] of [[429,'rate_limit'],[403,'access'],[503,'service'],[413,'size'],[400,'request']]){
+  let n=0
+  const r=await analyseV2(SYN.fast,{env:{GROQ_API_KEY:'test'},fetchImpl:async()=>{
+    n++
+    return new Response('private details',{status})
+  }})
+  assert.equal(n,1)
+  assert.equal(r.providerStatus,status)
+  assert.equal(r.providerCategory,category)
+  assert.equal(r.quota_exhausted,status===429)
+ }
 })
