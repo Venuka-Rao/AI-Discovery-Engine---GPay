@@ -1,4 +1,5 @@
 'use client'
+import {Explorer} from '../Study.js'
 
 import { useMemo, useState } from 'react'
 import Papa from 'papaparse'
@@ -81,6 +82,8 @@ export default function EvidenceView({ evidenceRows, insights, stats }) {
         {(stats?.total || 0).toLocaleString('en-IN')} collected records. Search, filter, and open the original post.
         This is not a settlement success rate — and private research files stay offline.
       </p>
+      <Explorer/>
+      <h2>Original evidence · {list.length} unique records</h2> 
 
       <div className="line">
         <input

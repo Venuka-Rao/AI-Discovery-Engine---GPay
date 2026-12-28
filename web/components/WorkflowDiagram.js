@@ -29,13 +29,13 @@ const STEPS = [
     id: 'synthesise',
     title: 'Synthesise',
     detail: 'Themes grouped; opportunities scored only when evidence is complete',
-    count: '12 themes · 4 comparisons',
+    count: '4 priorities + 50 new reviews',
   },
   {
     id: 'check',
     title: 'Check the AI',
-    detail: 'Blind golden set for human labels — accuracy still pending',
-    count: '20 set aside',
+    detail: 'Human labels compared with ChatGPT after review',
+    count: '20 compared',
   },
   {
     id: 'publish',

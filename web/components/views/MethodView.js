@@ -1,4 +1,5 @@
 'use client'
+import {Check} from '../Study.js'
 import {Quality} from '../Research.js'
 import {ideas} from '../../lib/research.mjs'
 
@@ -13,6 +14,7 @@ export default function MethodView({ stats, insights }) {
       <p className="page-lead">
         Short version of how this research was done — and what you should <em>not</em> conclude from it.
       </p>
+      <Check/> 
       <Quality/>
 
       <WorkflowDiagram />
@@ -24,7 +26,7 @@ export default function MethodView({ stats, insights }) {
           <li>We cleaned junk and kept posts that looked relevant.</li>
           <li>We reviewed a sample by hand, then ran a small live AI pilot.</li>
           <li>We grouped themes and scored opportunity ideas only when evidence was strong enough.</li>
-          <li>We still need independent human checks before claiming AI accuracy.</li>
+          <li>We separately reviewed 50 new records and compared 20 human labels with a second reading.</li>
         </ol>
       </section>
 
@@ -57,7 +59,7 @@ export default function MethodView({ stats, insights }) {
           </li>
         </ul>
         <p className="meta-line">
-          The hand-reviewed sample is not “all AI work done.” Hundreds of candidates are still unapproved for live AI.
+          The three discovery samples cover 133 distinct IDs. The validation set overlaps earlier hand reviews and is excluded from these totals as a separate sample.
         </p>
       </section>
 
@@ -71,12 +73,10 @@ export default function MethodView({ stats, insights }) {
       </section>
 
       <section className="card">
-        <h2 className="title-section">How we check the AI</h2>
-        <p className="body">
-          We set aside 20 examples for a blind human check. Until those labels are finished, accuracy scores stay{' '}
-          <strong>pending</strong> — we will not invent them. An earlier keyword filter is separate from this AI check.
-          Google Pay mentions, competitor apps, and tutorials are tagged separately so we do not mix them up.
-        </p>
+        <h2>How we selected the 50 additional comments</h2>
+        <p>From a screened pool of 200 we excluded previously published IDs and validation IDs, prioritised GPay mentions, then repayment and splitting terms. We took 18 Reddit comments, 18 Google Play reviews and 14 YouTube comments. The screened pool had no eligible App Store entries.</p>
+        <p>ChatGPT read each comment and assigned one primary theme, evidence type, group context, role, payment state, method and seven-day outcome. Summaries are paraphrases. Unstated details remain unknown. We separated personal reports (23) from advice (12), opinions (8), praise (6) and a request (1).</p>
+        <p>We looked for helpful experiences and counterexamples. Self-selection, platform mix, missing timelines and unverified geography limit generalisation. The first sample’s ranking stays separate so selecting repayment keywords cannot inflate its scores.</p>
       </section>
 
       <section className="card">

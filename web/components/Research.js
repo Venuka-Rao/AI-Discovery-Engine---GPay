@@ -1,3 +1,4 @@
+import {Survey} from './Study.js'
 import {pool, groups, stages, ids, ideas, outcomes, unique, pilot} from '../lib/research.mjs'
 
 function Sources({list,label='Evidence'}){
@@ -29,15 +30,15 @@ export function Journey(){
  <Sources list={ids(refs)}/></section>)}</div>
 }
 export function Products(){
- return <section className="card research"><h2>Google Pay relevance</h2>
+ return <section className="card research"><h2>Google Pay relevance · original 72</h2>
  <p>Of seven GPay mentions, one describes a transfer only. P459 describes searching across groups. Other users value group splitting. Ask whether finding a pending share led to faster closure.</p>
  {Object.entries(groups).map(([key,list])=><Sources key={key} label={key} list={list}/>)}
  <p>Each of the {pool.length} records has one primary context. A switch between apps counts under the experience described. PhonePe has no separate confirmed example here. Verify competitor concerns with GPay users.</p></section>
 }
 export function Quality(){
- return <section className="card research"><h2>AI quality check</h2>
+ return <section className="card research"><h2>Original pilot coverage</h2>
  <p>{unique} distinct IDs across 74 hand reviews and {pilot.length} AI outputs. A4047 appears twice. Sentiment counts describe analyses. The opportunity comparison uses only the {pool.length} eligible hand reviews.</p>
- <p>Independent labels pending. A complete response can still be wrong. Check classification, role, payment, timeline, theme, quoted text and unsupported claims against the original. Report unknowns separately.</p>
+ <p>The 20 human labels are complete. Their IDs do not overlap the Groq pilot.</p>
  <p>R143 offers a quick payment example and R51 a delayed one. Neither establishes group closure from entry. Public complaints miss quiet successes. Recruit both kinds of groups to test the hypotheses.</p></section>
 }
 export function Cards(){
@@ -52,12 +53,12 @@ export function Cards(){
 export default function Opportunities(){
  return <div className="stack research"><p className="page-lead">Compare four user problems and review the evidence behind each score.</p><section className="card">
  <h2>Investigate {ideas[0].title.toLowerCase()} first</h2>
- <p>Interview people who fronted a meal in the last three months. Deliberate batching may be a preference. The other two concerns need direct GPay evidence. If people spoke freely and the last payment still stalled, revisit this ranking.</p>
+ <p>Check survey responses from people who fronted a recent meal. Deliberate batching may be a preference. The other two concerns need direct GPay evidence. If people spoke freely and the last payment still stalled, revisit this ranking.</p>
  <div style={{overflowX:'auto'}}><table><thead><tr>{['Opportunity','Mentions','Frequency','Severity','7-day link','Confidence','Control','Score'].map(t=><th key={t}>{t}</th>)}</tr></thead>
  <tbody>{ideas.map(o=><tr key={o.title}><td>{o.title}</td><td>{o.evidence.length}/{pool.length}</td>{o.factors.map((v,i)=><td key={i}>{v}</td>)}<td><strong>{o.total}</strong></td></tr>)}</tbody></table></div>
  <details><summary>Frequency by severity and scoring method</summary>
  {[5,4,3,2,1].map(s=><div key={s}>Severity {s} {ideas.filter(o=>o.factors[1]===s).map(o=><p key={o.title}><meter min="0" max="5" value={o.factors[0]}/> {o.factors[0]}/5 · {o.title}</p>)}</div>)}
  <p>Frequency rises from 1 to 5 at 2%, 5%, 10% and 20% of the curated sample. Each record counts once per issue. Weights in table order are 25%, 20%, 25%, 15% and 15%. Multiply the weighted average by 20.</p>
  <p>The last four ratings are PM judgements on a 1–5 scale, from inconvenience to blocked closure, indirect to verified delay, isolated to independently validated, and outside control to directly addressable. These scores guide research and cannot predict lift.</p></details>
- <p>All four can be investigated through understanding balances and group agreements without automated nudges, rewards, gamification or payment changes. Other themes remain unranked until evidence supports comparison.</p></section><Cards/></div>
+ <p>All four can be investigated through understanding balances and group agreements without automated nudges, rewards, gamification or payment changes. Other themes remain unranked until evidence supports comparison.</p></section><Survey/><Cards/></div>
 }

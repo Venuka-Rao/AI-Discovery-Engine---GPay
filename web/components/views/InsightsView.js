@@ -1,4 +1,5 @@
 'use client'
+import {Findings} from '../Study.js'
 import {Cards} from '../Research.js'
 import {pain as distinctPain} from '../../lib/research.mjs'
 
@@ -34,7 +35,8 @@ export default function InsightsView({ insights }) {
         What people keep talking about: themes, motivations, barriers, and pain points. On opportunity cards we
         separate <strong>what we saw</strong> from <strong>what we think it might mean</strong>.
       </p>
-      <Cards/>
+      <Findings/> 
+      <h2>Original 72-record comparison</h2><Cards/>
 
       <div className="grid-2">
         <HBarChart
@@ -52,7 +54,7 @@ export default function InsightsView({ insights }) {
                   {t.theme_id} · {t.canonical_label}
                 </strong>
                 <span className="meta-line">
-                  n={(t.supporting_ids || []).length} · hist={(t.historical_ids || []).length} · live=
+                  n={(t.supporting_ids || []).length} · hand-reviewed {(t.historical_ids || []).length} · Groq 
                   {(t.live_ids || []).length}
                 </span>
               </li>

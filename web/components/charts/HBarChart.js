@@ -31,7 +31,7 @@ export default function HBarChart({ items, title, note, denominator }) {
       {title ? <h2 className="title-section">{title}</h2> : null}
       {note ? <p className="meta-line">{note}</p> : null}
       {denominator != null ? (
-        <p className="meta-line">n / known denom {denominator.toLocaleString('en-IN')}</p>
+        <p className="meta-line">Known responses · {denominator.toLocaleString('en-IN')}</p>
       ) : null}
       <svg className="chart-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title || 'Bar chart'}>
         {rows.map((d, i) => {

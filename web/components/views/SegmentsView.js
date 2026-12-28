@@ -1,4 +1,5 @@
 'use client'
+import {Segments} from '../Study.js'
 import {Products} from '../Research.js'
 
 import { useMemo, useState } from 'react'
@@ -13,8 +14,8 @@ function hasKnown(bucket) {
 export default function SegmentsView({ insights }) {
   const metrics = insights?.metrics || {}
   const records = (insights?.records || []).map(r=>({...r,sentiment:r.sentiment?.toLowerCase()}))
-  const settlement = metrics.settlement || {}
-  const quick = settlement.timing_quick_vs_delayed || {}
+
+
 
   const [badge, setBadge] = useState('all')
   const [source, setSource] = useState('')
@@ -72,7 +73,9 @@ export default function SegmentsView({ insights }) {
         Break the feedback down by role, group type, product, and settlement behaviour. If we do not know a field, we
         leave it as unknown — we do not invent it.
       </p>
+      <Segments/> 
       <Products/>
+      <h2>Original sample</h2><p>Filters apply to the examples below. Charts summarise the original sample.</p>
 
       <div className="line">
         <select aria-label="Evidence type" value={badge} onChange={(e) => setBadge(e.target.value)}>
@@ -185,30 +188,8 @@ export default function SegmentsView({ insights }) {
       />
 
       <section className="card">
-        <h2 className="title-section">Paid back quickly vs slowly</h2>
-        <p className="body">
-          {quick.note || 'Only comments where we could tell if money moved within about a week.'}
-        </p>
-        <p className="body">
-          Quick: <strong>{quick.quick?.n ?? 0}</strong> of {quick.quick?.denominator ?? 0} · Slow:{' '}
-          <strong>{quick.delayed?.n ?? 0}</strong> · Unknown left out:{' '}
-          {settlement.within_seven_days?.unknown_excluded ?? '—'}
-        </p>
-        <p className="meta-line">
-          The live pilot rarely says whether payment finished. Clearer “paid on time” stories show up more in the
-          hand-reviewed Timing examples.
-        </p>
-      </section>
-
-      <HBarChart
-        title="Payment status (live AI pilot)"
-        items={bucketToItems(settlement.payment_state)}
-        denominator={bucketDenom(settlement.payment_state)}
-      />
-
-      <section className="card">
-        <h2 className="title-section">Examples matching your filters</h2>
-        {filtered.slice(0, 12).map((r) => (
+        <h2 className="title-section">Examples matching your filters</h2>{!filtered.length && <p>Try removing a filter to see more examples.</p>}
+        {filtered.map((r) => (
           <article key={r.record_id + r.badge} style={{ marginBottom: 12 }}>
             <div className="line" style={{ margin: 0 }}>
               <strong>{r.record_id}</strong>

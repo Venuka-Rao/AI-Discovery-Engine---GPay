@@ -1,4 +1,5 @@
 'use client'
+import {Brief} from '../Study.js'
 import {Objective} from '../Research.js'
 import {ideas,pain as distinctPain} from '../../lib/research.mjs'
 
@@ -30,11 +31,6 @@ export default function OverviewView({ stats, insights }) {
     { label: 'All feedback gathered', value: Number(stats?.total) || 0 },
     { label: 'After cleaning noise', value: Number(stats?.clean) || 0 },
     { label: 'About shared expenses', value: Number(stats?.candidates) || 0 },
-    { label: 'Human-reviewed sample', value: Number(meta.historical_n) || Number(stats?.selected) || 0 },
-    {
-      label: 'Checked with live AI (pilot)',
-      value: (Number(meta.live_n) || 0) + (Number(meta.partial_n) || 0),
-    },
   ]
 
   const themeItems = themes
@@ -48,10 +44,12 @@ export default function OverviewView({ stats, insights }) {
   return (
     <div className="stack">
       <p className="page-lead">
-        Simple question: after someone adds a shared bill, how hard is it to get everyone paid up?
-        This page shows what we found from real public feedback — not made-up numbers.
+        Research snapshot · 28 December 2026
+        Two separate samples explore what happens after a bill is added.
       </p>
+      <Brief/> 
       <Objective/>
+      <h2>Original research and Groq pilot</h2>
 
       <div className="kpi-grid">
         <div className="kpi-card">
@@ -117,7 +115,7 @@ export default function OverviewView({ stats, insights }) {
         <DoughnutChart
           title="How people felt (when we can tell)"
           items={sentimentItems}
-          note={`Based on ${metrics.sentiment?.combined?.known_denominator ?? '—'} records with a clear sentiment. “Unknown” is left out of the %.`}
+          note={`Based on ${metrics.sentiment?.combined?.known_denominator ?? '—'} analyses with known sentiment out of 84. One ID appears twice.`}
         />
         <HBarChart title="Biggest themes (by how often they show up)" items={themeItems} />
       </div>
@@ -147,7 +145,7 @@ export default function OverviewView({ stats, insights }) {
 
       <p className="caption">
         Human-reviewed sample on the site: {meta.historical_n || 0} examples. Live AI pilot is a first look only —{' '}
-        {stats.candidates - meta.live_n - meta.partial_n} candidates are still waiting for approval before more AI runs.
+        {stats.candidates - meta.live_n - meta.partial_n} candidates were outside that Groq pilot. The separate ChatGPT review covers 50 of them.
       </p>
     </div>
   )
