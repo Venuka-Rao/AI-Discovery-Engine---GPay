@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useLayoutEffect, useRef } from 'react'
 
 export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
@@ -24,9 +24,13 @@ export default function AppShell({ pageId, onNavigate, children }) {
   },[])
   const current = NAV_ITEMS.find((n) => n.id === pageId) || NAV_ITEMS[0]
 
-  useEffect(() => {
+  const heading = useRef(null)
+  function startSection() {
     setDrawer(false)
-  }, [pageId])
+    heading.current?.focus({preventScroll:true})
+    window.scrollTo({top:0,left:0,behavior:'instant'})
+  }
+  useLayoutEffect(startSection, [pageId])
 
   return (
     <div className="app-shell">
@@ -88,7 +92,7 @@ export default function AppShell({ pageId, onNavigate, children }) {
               type="button"
               className="nav-item"
               aria-current={pageId === item.id ? 'page' : undefined}
-              onClick={() => onNavigate(item.id)}
+              onClick={() => item.id === pageId ? startSection() : onNavigate(item.id)}
             >
               <span className="material-symbols-outlined" aria-hidden>
                 {item.icon}
@@ -101,9 +105,9 @@ export default function AppShell({ pageId, onNavigate, children }) {
 
       <main className="app-main" id="main-content">
         <header className="page-header">
-          <h1 className="title-page">{current.label}</h1>
+          <h1 ref={heading} tabIndex={-1} className="title-page">{current.label}</h1>
         </header>
-        <div className="page-body">{children}</div>
+        <div className={"page-body view-"+pageId}>{children}</div>
       </main>
     </div>
   )

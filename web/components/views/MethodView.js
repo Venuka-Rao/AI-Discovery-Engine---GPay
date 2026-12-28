@@ -10,10 +10,10 @@ export default function MethodView({ stats, insights }) {
 
   return (
     <div className="stack">
-      <Quality/>
       <p className="page-lead">
         Short version of how this research was done — and what you should <em>not</em> conclude from it.
       </p>
+      <Quality/>
 
       <WorkflowDiagram />
 

@@ -68,11 +68,11 @@ export default function SegmentsView({ insights }) {
 
   return (
     <div className="stack">
-      <Products/>
       <p className="page-lead">
         Break the feedback down by role, group type, product, and settlement behaviour. If we do not know a field, we
         leave it as unknown — we do not invent it.
       </p>
+      <Products/>
 
       <div className="line">
         <select aria-label="Evidence type" value={badge} onChange={(e) => setBadge(e.target.value)}>

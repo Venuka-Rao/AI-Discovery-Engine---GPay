@@ -1135,3 +1135,42 @@ article.card + article.card {
 @media(prefers-color-scheme:dark){
 :root:not([data-mode=light]) {color-scheme:dark;--color-bg:#101418;--color-surface:#192329;--color-elevated:#25343e;--color-primary:#96d4ef;--color-primary-deep:#c4e7ff;--color-primary-container:#193e50;--color-on-primary:#09212d;--color-text:#eef5fa;--color-text-secondary:#bdceda;--color-border:#41515c;--color-success:#8ddbb6;--color-error:#ffaba2;--color-warning:#ffd78c}
 }
+
+/* Keep a single page scroll and a consistent reading edge across sections. */
+.app-main,.page-body,.stack > *, .grid-2 > *, .charts > * {min-width:0}
+.app-main {align-self:start;overflow-anchor:none}
+.page-header .title-page {margin:0;line-height:1.2}
+.page-header .title-page:focus {outline:none}
+.page-body .page-lead {margin:0;max-width:78ch;line-height:1.55}
+.page-body .card {min-width:0;overflow-wrap:anywhere}
+.page-body .card > :first-child {margin-top:0}
+.page-body .card > :last-child {margin-bottom:0}
+.research article blockquote {margin-inline:0;border-left:3px solid var(--color-primary);padding-left:12px}
+.research small {display:block;letter-spacing:.03em}
+.research summary {line-height:1.5}
+.research th {background:var(--color-elevated)}
+.research table {border-collapse:collapse;min-width:660px;overflow-wrap:normal}
+.research th:first-child {min-width:140px}
+@media(min-width:961px){
+ .app-shell {grid-template-columns:var(--sidebar-width) minmax(0,1fr)}
+ .app-shell:has(.app-sidebar.collapsed) {grid-template-columns:72px minmax(0,1fr)}
+}
+@media(min-width:760px){
+ .page-body .journey-grid,.page-body .insight-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .journey-grid .page-lead,.journey-grid section:last-child {grid-column:1/-1}
+}
+@media(max-width:960px){
+ .app-shell {grid-template-columns:minmax(0,1fr)}
+ .app-sidebar > .line {display:none}
+ .app-sidebar.collapsed {width:min(280px,86vw)}
+ .app-sidebar.collapsed .nav-label {display:inline}
+}
+@media(max-width:540px){
+ .app-header-brand {min-width:0}
+ .app-header-brand .eyebrow {font-size:11px;white-space:normal}
+ .app-header {gap:6px;padding-inline:10px}
+ .page-body .card {padding:16px}
+ .page-body .stack {gap:14px}
+ .page-body .research h2 {font-size:1.18rem}
+ .page-body .kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -23,7 +23,7 @@ export function Objective(){
  <p>Counts reflect explicit evidence in published summaries and excerpts. Each dimension stands alone. Zero means no qualifying example in this sample.</p></section>
 }
 export function Journey(){
- return <div className="stack research"><p>Explore where a bill might stall. Stages overlap and counts measure mentions. Direct and partial refer to GPay’s ability to help. Treat each link to delay as a hypothesis.</p>
+ return <div className="stack research journey-grid"><p className="page-lead">Explore where a bill might stall. Stages overlap and counts measure mentions. Direct and partial refer to GPay’s ability to help. Treat each link to delay as a hypothesis.</p>
  {stages.map(([name,desc,refs,control],i)=><section key={name} className="card">
  <small>STEP {i+1} · {control} · {ids(refs).length>1?'Multiple examples':'Limited evidence'}</small><h2>{name}</h2><p>{desc}</p>
  <Sources list={ids(refs)}/></section>)}</div>
@@ -41,7 +41,7 @@ export function Quality(){
  <p>R143 offers a quick payment example and R51 a delayed one. Neither establishes group closure from entry. Public complaints miss quiet successes. Recruit both kinds of groups to test the hypotheses.</p></section>
 }
 export function Cards(){
- return <div className="stack research">{ideas.map(o=><section className="card" key={o.title}>
+ return <div className="stack research insight-grid">{ideas.map(o=><section className="card" key={o.title}>
  <small>{stages[o.stage-1][0]} · {o.factors[3]===2?'Competitor evidence · limited confidence':'Cross-platform behaviour · moderate confidence'}</small>
  <h2>{o.title} · {o.total}/100</h2>
  <h3>What we observed</h3><p>{o.observed}</p><Sources list={o.evidence}/>
@@ -50,7 +50,7 @@ export function Cards(){
  </section>)}</div>
 }
 export default function Opportunities(){
- return <div className="stack research"><section className="card">
+ return <div className="stack research"><p className="page-lead">Compare four user problems and review the evidence behind each score.</p><section className="card">
  <h2>Investigate {ideas[0].title.toLowerCase()} first</h2>
  <p>Interview people who fronted a meal in the last three months. Deliberate batching may be a preference. The other two concerns need direct GPay evidence. If people spoke freely and the last payment still stalled, revisit this ranking.</p>
  <div style={{overflowX:'auto'}}><table><thead><tr>{['Opportunity','Mentions','Frequency','Severity','7-day link','Confidence','Control','Score'].map(t=><th key={t}>{t}</th>)}</tr></thead>

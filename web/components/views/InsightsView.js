@@ -30,11 +30,11 @@ export default function InsightsView({ insights }) {
 
   return (
     <div className="stack">
-      <Cards/>
       <p className="page-lead">
         What people keep talking about: themes, motivations, barriers, and pain points. On opportunity cards we
         separate <strong>what we saw</strong> from <strong>what we think it might mean</strong>.
       </p>
+      <Cards/>
 
       <div className="grid-2">
         <HBarChart

@@ -47,11 +47,11 @@ export default function OverviewView({ stats, insights }) {
 
   return (
     <div className="stack">
-      <Objective/>
       <p className="page-lead">
         Simple question: after someone adds a shared bill, how hard is it to get everyone paid up?
         This page shows what we found from real public feedback — not made-up numbers.
       </p>
+      <Objective/>
 
       <div className="kpi-grid">
         <div className="kpi-card">
