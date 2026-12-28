@@ -1,0 +1,742 @@
+[
+ {
+  "id": "P1",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "Office lunch payer hesitates to ask after a week.",
+  "quote": "How do I ask them without sounding rude?",
+  "url": "https://www.reddit.com/r/india/comments/11800op/colleagues_not_paying_me_back/"
+ },
+ {
+  "id": "P102",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "Dinner payer worried that asking could damage friendships.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Chennai/comments/w2nlqy/how_to_ask_your_friends_to_pay_back/"
+ },
+ {
+  "id": "P192",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "A diner avoids outings to escape chasing repayments.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/"
+ },
+ {
+  "id": "P243",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "Prompt repayment as a diner contrasts with awkward follow-up for orders.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/TwoXIndia/comments/11fv2ll/how_do_you_politely_ask_your_friendsfamily_to_pay/"
+ },
+ {
+  "id": "P352",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "New friendships make the author worry about appearing miserly.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among/"
+ },
+ {
+  "id": "P363",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "Some balances persist for months despite Splitwise and email reminders.",
+  "quote": "I have tried sending nudges through Spltiwise app and email reminders but no luck.",
+  "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their/"
+ },
+ {
+  "id": "P665",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "A regular café payer fears harming friendships by asking for shares.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/AskIndianMen/comments/1reidkc/how_do_i_ask_my_friends_to_split_the_bill_without/"
+ },
+ {
+  "id": "P668",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "A student was judged for asking for a small reimbursement.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/TwentiesIndia/comments/1s2kz42/if_your_friends_agree_to_split_a_bill_but_dont/"
+ },
+ {
+  "id": "R194",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "One diner kept paying to avoid an awkward pause.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/19ubf40kuznlv/"
+ },
+ {
+  "id": "R225",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "After having to chase someone the payer avoids fronting again.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/19ueaplkmxi6a/"
+ },
+ {
+  "id": "R239",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Mixed",
+  "summary": "Pays within minutes but avoids fronting because chasing is uncomfortable.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/19ubofnyqf39e/"
+ },
+ {
+  "id": "R348",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "Sends money promptly via GPay but has to ask others and negotiate amounts.",
+  "quote": "when i pay, they wait for days till i ask them",
+  "url": "https://www.reddit.com/r/indiasocial/comments/16lqt0z/friends_forgot_to_pay_me_back/k189rrr/"
+ },
+ {
+  "id": "R403",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Follow-up",
+  "sentiment": "Positive",
+  "summary": "Uses GPay to ask for a share politely.",
+  "quote": "I use gpay and that's the polite way of saying please share",
+  "url": "https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among/l7s9z1h/"
+ },
+ {
+  "id": "Y1268",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Positive",
+  "summary": "Humour makes asking for repayment easier.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=UgzzVaRcAZaGK1BHJct4AaABAg"
+ },
+ {
+  "id": "Y1361",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Follow-up",
+  "sentiment": "Negative",
+  "summary": "Would absorb the cost to avoid asking.",
+  "quote": "i feel weird reminding someone they owe me money so i just eat the cost",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=UgxETl8zbYAJ8ym2RbN4AaABAg.9vB70UqjT3T9vCFOGxB88N"
+ },
+ {
+  "id": "P280",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Negative",
+  "summary": "Friends did not volunteer their shares of movie tickets after booking.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/indiasocial/comments/16lqt0z/friends_forgot_to_pay_me_back/"
+ },
+ {
+  "id": "P351",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Negative",
+  "summary": "Two people deferred reconciling household balances for months.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/personalfinanceindia/comments/1gnwwph/dont_forget_to_settle_up_balances_with_your_homies/"
+ },
+ {
+  "id": "P474",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Negative",
+  "summary": "A student pays on the spot but worries while waiting for others.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/india/comments/1hlyd7i/aita_for_asking_everyone_to_pay_back_their_part/"
+ },
+ {
+  "id": "P638",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Negative",
+  "summary": "Flatmates say they still need to enter other expenses before settling.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/gurgaon/comments/18rgyp1/splitwise_rant/"
+ },
+ {
+  "id": "R51",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Neutral",
+  "summary": "Both forgot a share that was paid two months later.",
+  "quote": "My friend sent me his part of the bill 2 months after we both forgot about it.",
+  "url": "https://www.reddit.com/r/Chennai/comments/15rgw8i/rant_post_why_does_it_hurt_for_some_people_to/jwc627e/"
+ },
+ {
+  "id": "R143",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "A WhatsApp receipt and individual amounts usually precede immediate payment.",
+  "quote": "Almost always they pay digitally immediately.",
+  "url": "https://www.reddit.com/r/Chennai/comments/w2nlqy/how_to_ask_your_friends_to_pay_back/igus8e0/"
+ },
+ {
+  "id": "R149",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Neutral",
+  "summary": "Logs expenses and personally asks others to pay immediately.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Chennai/comments/w2nlqy/how_to_ask_your_friends_to_pay_back/igrssdp/"
+ },
+ {
+  "id": "R240",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Neutral",
+  "summary": "Collects shares at the counter before paying the full bill.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/19ubpkcsdts1s/"
+ },
+ {
+  "id": "R264",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "Close friends routinely repay on time.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/TwoXIndia/comments/11fv2ll/how_do_you_politely_ask_your_friendsfamily_to_pay/jalrv1y/"
+ },
+ {
+  "id": "R272",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Neutral",
+  "summary": "Friends clear accumulated balances after trips or at intervals of months.",
+  "quote": "We usually clear balances after big trip or in few months.",
+  "url": "https://www.reddit.com/r/TwoXIndia/comments/11fv2ll/how_do_you_politely_ask_your_friendsfamily_to_pay/jalla78/"
+ },
+ {
+  "id": "R298",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Neutral",
+  "summary": "Trip costs are pooled in advance while local friends settle before leaving.",
+  "quote": "we settle it then and there by UPI to him/her, before we head home.",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/19uckbtv4ifr5/"
+ },
+ {
+  "id": "R318",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Neutral",
+  "summary": "Friends waited until term end to clear balances.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/indiasocial/comments/16lqt0z/friends_forgot_to_pay_me_back/k1435bj/"
+ },
+ {
+  "id": "R446",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "Friends transfer ahead of bookings to avoid balances.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/indiasocial/comments/16lqt0z/friends_forgot_to_pay_me_back/k142mkz/"
+ },
+ {
+  "id": "Y1282",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "Prefers instant repayment because future reciprocity is uncertain.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=UgzWYSTT1OGTU566Dtl4AaABAg"
+ },
+ {
+  "id": "Y1372",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Negative",
+  "summary": "Trip accommodation remained unpaid for months despite an agreement.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=UgzcLdyu5gRv1LnK3Bx4AaABAg.9vFqrtWnVta9vSH3IyJsDv"
+ },
+ {
+  "id": "Y1404",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Timing",
+  "sentiment": "Mixed",
+  "summary": "A diner waited for payday and repaid after several days despite embarrassment.",
+  "quote": "had to wait until payday (like 3-4 days) to pay my friend for my $15 meal.",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=Ugw_4nJNpmYxqqWpmxB4AaABAg.9vB5JFr-UM39vCdIY-ph11"
+ },
+ {
+  "id": "A4975",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "Seven travellers settled after a four-week trip.",
+  "quote": "We used it for a 7 person, 4 week trip to Africa and easily settled up afterwards.",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=470d99dd-8845-44b6-b2d4-2c4dea9013ff"
+ },
+ {
+  "id": "A5043",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "The group enters costs as it travels and settles at the end.",
+  "quote": "Everyone enters their expenses and settles up at the end.",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=082a8fcc-d52a-4710-a00f-e3c0bce1816a"
+ },
+ {
+  "id": "A5530",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Timing",
+  "sentiment": "Positive",
+  "summary": "Reports easy settlement during a holiday.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=7e7cfb89-62b1-49a4-b335-2a7753af5f9a"
+ },
+ {
+  "id": "R35",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Reciprocity",
+  "sentiment": "Neutral",
+  "summary": "Friends take turns covering outings.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Chennai/comments/15rgw8i/rant_post_why_does_it_hurt_for_some_people_to/jw8uhdd/"
+ },
+ {
+  "id": "R97",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Reciprocity",
+  "sentiment": "Neutral",
+  "summary": "Small expenses below ₹500 are returned on the next outing.",
+  "quote": "I make sure to pay next time",
+  "url": "https://www.reddit.com/r/india/comments/11800op/colleagues_not_paying_me_back/j9gg5te/"
+ },
+ {
+  "id": "R195",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Reciprocity",
+  "sentiment": "Negative",
+  "summary": "Expected friends to reciprocate but accumulated costs instead.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting/19ubf93jnqo8y/"
+ },
+ {
+  "id": "Y1286",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Reciprocity",
+  "sentiment": "Neutral",
+  "summary": "Will cover trusted relatives but uses separate checks with less familiar people.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=Ugyx9GCMMx4VCIIuX794AaABAg.9vB2KuOI64Q9vDF3neqSwi"
+ },
+ {
+  "id": "Y1313",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Reciprocity",
+  "sentiment": "Neutral",
+  "summary": "Friends alternate paying at drive-throughs without an exact ledger.",
+  "quote": "we’d just take turns covering.",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=Ugyw_d7gwQPlPeLSM694AaABAg.9vvusYy5CUg9wO9XY4KM7L"
+ },
+ {
+  "id": "Y1315",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Reciprocity",
+  "sentiment": "Neutral",
+  "summary": "Expects repayment more strongly for large purchases.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=aQyNRIicKNw&lc=Ugyw_d7gwQPlPeLSM694AaABAg.9vvusYy5CUgA7XBAqncB7G"
+ },
+ {
+  "id": "P481",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Allocation",
+  "sentiment": "Negative",
+  "summary": "Student paid for their own food and faced pressure to split equally.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/AmItheKameena/comments/1h8k3t4/aitk_for_refusing_to_split_the_bill_with_my/"
+ },
+ {
+  "id": "R395",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Allocation",
+  "sentiment": "Neutral",
+  "summary": "Only diners who ate are included in some splits.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among/l7qpva2/"
+ },
+ {
+  "id": "R534",
+  "source": "Reddit",
+  "context": "General",
+  "theme": "Allocation",
+  "sentiment": "Neutral",
+  "summary": "The method changes with how familiar the group is.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/AmItheKameena/comments/1h8k3t4/aitk_for_refusing_to_split_the_bill_with_my/m0tkfir/"
+ },
+ {
+  "id": "Y556",
+  "source": "YouTube",
+  "context": "General",
+  "theme": "Allocation",
+  "sentiment": "Neutral",
+  "summary": "Group consistently pays by item ordered.",
+  "quote": "we always only pay for what we ordered.",
+  "url": "https://www.youtube.com/watch?v=lkbr5qnYSUU&lc=Ugx5iWnXZw649Q14Ow54AaABAg.AJd828viM60AJgwGC49pJj"
+ },
+ {
+  "id": "P459",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Visibility",
+  "sentiment": "Neutral",
+  "summary": "Wants one pending list across GPay groups, partial payments and netting.",
+  "quote": "A place to see all pending splits from all groups, without the need for manually searching for each group.",
+  "url": "https://www.reddit.com/r/TwentiesIndia/comments/1tfskgt/gpay_split_features_that_would_be_super_useful/"
+ },
+ {
+  "id": "P588",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Trip participants reconstructed balances from WhatsApp on the last evening.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/indiatravel/comments/1x3tdtb/how_does_your_group_split_money_on_trips/"
+ },
+ {
+  "id": "R467",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Hostel group uses GPay and also liked Splitwise.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among/l8e7h8h/"
+ },
+ {
+  "id": "R595",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Praises the group experience after switching to GPay.",
+  "quote": "Switched from splitwise to gpay.",
+  "url": "https://www.reddit.com/r/indiatravel/comments/1x3tdtb/how_does_your_group_split_money_on_trips/pgh64im/"
+ },
+ {
+  "id": "R639",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Finds a GPay group more efficient.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Coconaad/comments/1fzqbdp/room_expenses_splitting/lr30icj/"
+ },
+ {
+  "id": "R794",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Visibility",
+  "sentiment": "Neutral",
+  "summary": "One friend pays and the group splits in GPay.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/hyderabad/comments/1k97zy0/friends_who_dont_pay_the_bill/mpfwvcq/"
+ },
+ {
+  "id": "R900",
+  "source": "Reddit",
+  "context": "GPay mention",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Values being able to settle without switching apps.",
+  "quote": "",
+  "url": "https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among/l7qdbx3/"
+ },
+ {
+  "id": "Y221",
+  "source": "YouTube",
+  "context": "GPay tutorial",
+  "theme": "Visibility",
+  "sentiment": "Neutral",
+  "summary": "Asks how to access money sent in a group.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=xyIsm_g1_ME&lc=Ugz8ni-86mkv1n4yWh94AaABAg"
+ },
+ {
+  "id": "Y1023",
+  "source": "YouTube",
+  "context": "GPay tutorial",
+  "theme": "Visibility",
+  "sentiment": "Neutral",
+  "summary": "Asks whose account gets the money.",
+  "quote": "",
+  "url": "https://www.youtube.com/watch?v=H0v1bHZWkzg&lc=UgxpBSg8LJFzz3z2F054AaABAg"
+ },
+ {
+  "id": "A4063",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Disputes the displayed amount owed.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=884c1084-95b5-4381-9cb5-ce4fcaabe0b8"
+ },
+ {
+  "id": "A4266",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Finds settlement calculations opaque.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=55b43cd0-90ad-41a4-a9a2-a01d17b0a0a0"
+ },
+ {
+  "id": "A4368",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Individual balances seem right but proposed transfers are unclear.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=5098ccba-3573-4829-97e7-fee7a1689b77"
+ },
+ {
+  "id": "A4500",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Values a clear calculation of who pays whom.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=b6acc6d3-4bd3-4209-9066-f518f4fd99d6"
+ },
+ {
+  "id": "A4559",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Neutral",
+  "summary": "Wants to offset reciprocal debts across groups.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=12aca444-ed30-4fc0-89b0-e85cfdf0de16"
+ },
+ {
+  "id": "A4599",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Reports unexpected settlement figures.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=243d5468-f74e-464b-9cda-7c9c49e08dc5"
+ },
+ {
+  "id": "A5052",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Debt simplification helps settle balances.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=a85d9c0f-ecd6-4a6e-8fc2-36da6f6d3ff7"
+ },
+ {
+  "id": "A5104",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Positive",
+  "summary": "Tracking ended arguments between siblings.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=208a4ab3-77a9-46c3-91c4-35fb19c975de"
+ },
+ {
+  "id": "A5401",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Reports inconsistent balances across members.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=b7267a10-8a76-4e4f-94f1-2dfb2385bbdd"
+ },
+ {
+  "id": "A5543",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Visibility",
+  "sentiment": "Negative",
+  "summary": "Cannot offset reciprocal debts between groups as desired.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=03040a81-5a7d-4d31-87db-7bc513d54b04"
+ },
+ {
+  "id": "R129",
+  "source": "Reddit",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Neutral",
+  "summary": "Tracks payment confirmations in a separate spreadsheet column.",
+  "quote": "Add paid to the next column if they paid.",
+  "url": "https://www.reddit.com/r/Chennai/comments/w2nlqy/how_to_ask_your_friends_to_pay_back/igr7gv5/"
+ },
+ {
+  "id": "A4047",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Neutral",
+  "summary": "Wants to record a friend’s advance in the opposite direction.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=6cc297e2-8c08-4eeb-a2a3-25bfbe0a910c"
+ },
+ {
+  "id": "A4082",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Negative",
+  "summary": "Wants an explicit way to write off debt.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=f781689c-27b5-4a6f-a61d-181149c8ba63"
+ },
+ {
+  "id": "A4120",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Negative",
+  "summary": "Had to enter and erase a temporary payment to log another.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=6b8e7dc6-6137-46a2-9a95-62ea80cafcff"
+ },
+ {
+  "id": "A4234",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Negative",
+  "summary": "Could not readily find the payment recording control.",
+  "quote": "Record a payment is hard to find.",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=b8bfef4a-c010-4052-a999-cd7467c4d81c"
+ },
+ {
+  "id": "A4566",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Mixed",
+  "summary": "Likes shared tracking but cannot record a payment from another person.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=c474b11a-f136-40ea-a086-e6f1f9b1b9e3"
+ },
+ {
+  "id": "A4812",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Neutral",
+  "summary": "Wants scheduled bank rent payments reflected in the ledger.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=793434d4-0785-45e5-ae88-8af3b59bd17d"
+ },
+ {
+  "id": "A4839",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Mixed",
+  "summary": "Wants to settle an individual group expense.",
+  "quote": "",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=09113f09-af5a-4f49-af3f-3f9aba91efaa"
+ },
+ {
+  "id": "A4933",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Mixed",
+  "summary": "Entered a cash note after a Venmo payment failed to appear.",
+  "quote": "didn't record a payment I had made via Venmo so I had to add a cash payment note.",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=0f64db09-6066-4963-a62a-942480768660"
+ },
+ {
+  "id": "A5032",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Negative",
+  "summary": "Reports duplicate entries when both parties can mark settlement.",
+  "quote": "the other person can still click on Settle Up for the same item, causing DOUBLE ENTRIES",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=44d75c13-c8ab-4d04-8252-7eb1a974fff4"
+ },
+ {
+  "id": "A5502",
+  "source": "Google Play",
+  "context": "Splitwise",
+  "theme": "Recording",
+  "sentiment": "Neutral",
+  "summary": "Wants to choose which bills a payment settles.",
+  "quote": "would be nice if you could pick certain expenses to settle and not just the amount",
+  "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&reviewId=16270f6f-8763-48c7-886e-bf847b92bead"
+ }
+]

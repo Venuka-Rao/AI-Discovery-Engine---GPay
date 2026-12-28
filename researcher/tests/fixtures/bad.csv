@@ -1,0 +1,7 @@
+record_id,source,platform,feedback_text
+,Synthetic,test,"Missing id text is long enough here"
+T20,,test,"Missing source but has enough text content"
+T21,Synthetic,test,
+T22,Synthetic,test,"=HYPERLINK(""http://evil.example"")"
+T22,Synthetic,test,"Duplicate id second row with enough text"
+T23,Synthetic,test,"ok row with settlement of shared expenses"

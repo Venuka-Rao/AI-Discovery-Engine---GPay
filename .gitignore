@@ -1,0 +1,16 @@
+private/
+.env*
+!.env.example
+web/.env*
+!web/.env.example
+*.sqlite*
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+researcher/**/__pycache__/
+.pytest_cache/
+.vercel/
+*.log
+probe_*.py

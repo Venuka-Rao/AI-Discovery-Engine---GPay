@@ -1,0 +1,11 @@
+record_id,source,platform,feedback_text,source_url,rating,date,source_id,context,possible_truncation
+T1,Synthetic,test,"We split the dinner bill and everyone paid me back next day.",https://example.com/1,5,2024-01-01,s1,General,False
+T2,Synthetic,test,"Flatmates share rent. Balance stays open for weeks.",https://example.com/2,4,2024-01-02,s2,General,False
+T3,Reddit,test,"Someone still owes money for the cab.",https://example.com/3,,2024-01-03,t1_abc,india,False
+T4,Synthetic,test,"Nice app",https://example.com/4,5,2024-01-04,s4,General,False
+T5,Synthetic,test,"Use my promo code SAVE20 and download my app",https://example.com/5,5,2024-01-05,s5,General,False
+T6,Synthetic,test,"The bank balance button is slow.",https://example.com/6,2,2024-01-06,s6,General,False
+T7,Synthetic,test,"हमने बिल स्प्लिट किया और अगले दिन भुगतान किया",https://example.com/7,,2024-01-07,s7,General,False
+T8,Synthetic,test,"We split the dinner bill and everyone paid me back next day.",https://example.com/8,5,2024-01-08,s8,General,False
+P9,Reddit,test,"Trip post about shared expenses settlement norms in our group.",https://example.com/9,,2024-01-09,post9,india,False
+T10,Synthetic,test,"Contact me at person@example.com about repayment",https://example.com/10,,2024-01-10,s10,General,False

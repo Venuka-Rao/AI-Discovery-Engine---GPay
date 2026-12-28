@@ -1,0 +1,101 @@
+record_id,source,platform,feedback_text,context
+SYN001,Synthetic,test,We added the dinner bill on Friday. Everyone reimbursed me by Sunday.,synthetic
+SYN002,Synthetic,test,The group balance has been open for months and nobody has paid their share.,synthetic
+SYN003,Synthetic,test,Three of four flatmates paid by day three. One share is still open.,synthetic
+SYN004,Synthetic,test,We always clear everything on payday next month.,synthetic
+SYN005,Synthetic,test,I paid cash yesterday but the group still shows my share as open.,synthetic
+SYN006,Synthetic,test,We adjusted next month rent instead of settling the dinner bill.,synthetic
+SYN007,Synthetic,test,I paid more than my share because the split was unequal and awkward to fix.,synthetic
+SYN008,Synthetic,test,I hate chasing friends for money after a trip even when the amount is small.,synthetic
+SYN009,Synthetic,test,I do not trust the balance numbers because someone edited the split later.,synthetic
+SYN010,Synthetic,test,Our flat always settles same evening in the app. It works smoothly every time.,synthetic
+SYN011,Synthetic,test,Two people dispute who owes what for the cab so settlement is stuck.,synthetic
+SYN012,Synthetic,test,Please add a pending list across groups for partial payments.,synthetic
+SYN013,Synthetic,test,How do I create a split group and collect money from members?,synthetic
+SYN014,Synthetic,test,Everyone paid eventually but I cannot remember how many days it took after entry.,synthetic
+SYN015,Synthetic,test,I paid my share on day one. I do not know if the others paid.,synthetic
+SYN016,Synthetic,test,We agreed to settle next month. Nobody has paid yet.,synthetic
+SYN017,Synthetic,test,Payment happened outside on day two; recording status is unclear.,synthetic
+SYN018,Synthetic,test,Yaar bill split kiya Friday ko sab ne Sunday tak settle kar diya.,synthetic
+SYN019,Synthetic,test,Trip cab was settled the same evening by all four friends.,synthetic
+SYN020,Synthetic,test,Roommate forgot again and I am tired of following up for groceries.,synthetic
+SYN021,Synthetic,test,We entered the expense at hour 0. Final share closed at exactly 168 hours.,synthetic
+SYN022,Synthetic,test,We entered the expense at hour 0. Final share closed after 169 hours.,synthetic
+SYN023,Synthetic,test,Colleagues split lunch weekly and usually repay within two days.,synthetic
+SYN024,Synthetic,test,Family trip stay was paid by one person and others transferred later.,synthetic
+SYN025,Synthetic,test,I marked paid outside but the app still shows pending for my friend.,synthetic
+SYN026,Synthetic,test,No one wants to be the person who asks for money in the group chat.,synthetic
+SYN027,Synthetic,test,We netted multiple dinners into one settlement at month end.,synthetic
+SYN028,Synthetic,test,The amount is small so people keep delaying without bad intent.,synthetic
+SYN029,Synthetic,test,I fronted the hotel and waited two weeks for the last transfer.,synthetic
+SYN030,Synthetic,test,Split looks correct and everyone paid promptly after the reminder chat.,synthetic
+SYN031,Synthetic,test,Someone changed the split after I paid which made the balance confusing.,synthetic
+SYN032,Synthetic,test,Cash settled at the restaurant but never recorded in any app.,synthetic
+SYN033,Synthetic,test,We use UPI privately then forget to update the shared ledger.,synthetic
+SYN034,Synthetic,test,Couple shared rent utilities and cleared balances every salary day.,synthetic
+SYN035,Synthetic,test,Hostel group preferred one person paying then collecting shares later.,synthetic
+SYN036,Synthetic,test,I avoided fronting again after chasing someone for a tiny amount.,synthetic
+SYN037,Synthetic,test,Quick reimbursement culture in our team keeps balances near zero.,synthetic
+SYN038,Synthetic,test,The bill was added late so seven day timing from trip date is unclear.,synthetic
+SYN039,Synthetic,test,Partial payment arrived but final share is still missing after a week.,synthetic
+SYN040,Synthetic,test,Friends promised to pay after the weekend and then went silent.,synthetic
+SYN041,Synthetic,test,Recording delay made it look like I still owe money after paying cash.,synthetic
+SYN042,Synthetic,test,We settled instantly in the app right after adding the cab fare.,synthetic
+SYN043,Synthetic,test,Disagreement about who ordered extras blocked full settlement.,synthetic
+SYN044,Synthetic,test,I only know my own share status not the whole group outcome.,synthetic
+SYN045,Synthetic,test,Month end clearing is our norm even when bills are added mid month.,synthetic
+SYN046,Synthetic,test,People trust the numbers more when each share shows a payment note.,synthetic
+SYN047,Synthetic,test,Outside payment succeeded but confirmation in the group took days.,synthetic
+SYN048,Synthetic,test,Unequal split for drinks created awkward negotiation before anyone paid.,synthetic
+SYN049,Synthetic,test,Successful routine: add bill, ping once, everyone pays same night.,synthetic
+SYN050,Synthetic,test,Unrelated feedback about login crashes should stay out of settlement themes.,synthetic
+SYN051,Synthetic,test,Shared grocery run settled within three days for all flatmates.,synthetic
+SYN052,Synthetic,test,One friend always pays last and that stretches group closures.,synthetic
+SYN053,Synthetic,test,We kept a spreadsheet workaround because the app balance felt unclear.,synthetic
+SYN054,Synthetic,test,Intentional wait until payday is not forgetfulness in our group.,synthetic
+SYN055,Synthetic,test,I reimbursed immediately as a guest but hate being the organiser who chases.,synthetic
+SYN056,Synthetic,test,Exact supporting detail: everyone paid before Monday morning meeting.,synthetic
+SYN057,Synthetic,test,Unknown timing because entry date was never discussed in the chat.,synthetic
+SYN058,Synthetic,test,Bank transfer outside the app closed my share the next afternoon.,synthetic
+SYN059,Synthetic,test,Group of six took longer because two people were travelling offline.,synthetic
+SYN060,Synthetic,test,Positive case where no reminders were needed and all shares closed fast.,synthetic
+SYN061,Synthetic,test,Synthetic case sixty one about shared auto fare settling overnight.,synthetic
+SYN062,Synthetic,test,Synthetic case sixty two about delayed rent share in a flat.,synthetic
+SYN063,Synthetic,test,Synthetic case sixty three about quick dinner split among colleagues.,synthetic
+SYN064,Synthetic,test,Synthetic case sixty four about cash pay later recorded late.,synthetic
+SYN065,Synthetic,test,Synthetic case sixty five about social awkwardness asking for money.,synthetic
+SYN066,Synthetic,test,Synthetic case sixty six about planned batch settlement next salary.,synthetic
+SYN067,Synthetic,test,Synthetic case sixty seven about dispute on cab split amounts.,synthetic
+SYN068,Synthetic,test,Synthetic case sixty eight about smooth same day group repayment.,synthetic
+SYN069,Synthetic,test,Synthetic case sixty nine about missing dates for entry versus trip.,synthetic
+SYN070,Synthetic,test,Synthetic case seventy about partial repayment leaving one open share.,synthetic
+SYN071,Synthetic,test,Synthetic case seventy one about trust concerns after edited balances.,synthetic
+SYN072,Synthetic,test,Synthetic case seventy two about informal rent adjustment workaround.,synthetic
+SYN073,Synthetic,test,Synthetic case seventy three about unequal bill and overpaying to avoid talk.,synthetic
+SYN074,Synthetic,test,Synthetic case seventy four about feature request for pending lists.,synthetic
+SYN075,Synthetic,test,Synthetic case seventy five about tutorial style how to split question.,synthetic
+SYN076,Synthetic,test,Synthetic case seventy six about weekend trip stay reimbursement delay.,synthetic
+SYN077,Synthetic,test,Synthetic case seventy seven about office lunch settled in two days.,synthetic
+SYN078,Synthetic,test,Synthetic case seventy eight about family expense closed on the same evening.,synthetic
+SYN079,Synthetic,test,Synthetic case seventy nine about external UPI without ledger update.,synthetic
+SYN080,Synthetic,test,Synthetic case eighty about organiser fatigue after repeated chasing.,synthetic
+SYN081,Synthetic,test,Synthetic case eighty one about netting multiple bills into one transfer.,synthetic
+SYN082,Synthetic,test,Synthetic case eighty two about small amounts lingering for weeks.,synthetic
+SYN083,Synthetic,test,Synthetic case eighty three about hotel fronting with slow last payer.,synthetic
+SYN084,Synthetic,test,Synthetic case eighty four about prompt team culture keeping balances clean.,synthetic
+SYN085,Synthetic,test,Synthetic case eighty five about confusing split after someone changed lines.,synthetic
+SYN086,Synthetic,test,Synthetic case eighty six about restaurant cash never written into the app.,synthetic
+SYN087,Synthetic,test,Synthetic case eighty seven about private UPI then forgotten shared record.,synthetic
+SYN088,Synthetic,test,Synthetic case eighty eight about salary day clearing for couple utilities.,synthetic
+SYN089,Synthetic,test,Synthetic case eighty nine about hostel payer collecting shares later.,synthetic
+SYN090,Synthetic,test,Synthetic case ninety about avoiding fronting after tiny amount chase.,synthetic
+SYN091,Synthetic,test,Synthetic case ninety one about late bill entry confusing seven day clocks.,synthetic
+SYN092,Synthetic,test,Synthetic case ninety two about partial funds with final share missing.,synthetic
+SYN093,Synthetic,test,Synthetic case ninety three about weekend promise then silence.,synthetic
+SYN094,Synthetic,test,Synthetic case ninety four about recording lag after cash payment.,synthetic
+SYN095,Synthetic,test,Synthetic case ninety five about instant in app settlement after cab add.,synthetic
+SYN096,Synthetic,test,Synthetic case ninety six about extras dispute blocking closure.,synthetic
+SYN097,Synthetic,test,Synthetic case ninety seven about knowing only personal share status.,synthetic
+SYN098,Synthetic,test,Synthetic case ninety eight about month end clearing as a group norm.,synthetic
+SYN099,Synthetic,test,Synthetic case ninety nine about payment notes increasing trust in balances.,synthetic
+SYN100,Synthetic,test,Synthetic case one hundred about outside pay with slow group confirmation.,synthetic

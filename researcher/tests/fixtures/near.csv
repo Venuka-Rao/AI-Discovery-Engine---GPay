@@ -1,0 +1,4 @@
+record_id,source,platform,feedback_text,source_url,rating,date,source_id,context,possible_truncation
+N1,Synthetic,test,"I paid my share of the dinner yesterday via UPI and the group balance still shows open.",https://example.com/n1,,,n1,General,False
+N2,Synthetic,test,"I paid my share of the dinner yesterday via UPI and the group balance still shows open!",https://example.com/n2,,,n2,General,False
+N3,Synthetic,test,"Completely different story about a mountain hike with no money talk at all here.",https://example.com/n3,,,n3,General,False

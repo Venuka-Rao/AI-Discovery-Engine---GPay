@@ -1,0 +1,11 @@
+record_id,initial_screen,review_status,normalised_or_masked
+T1,Candidate,Coded,False
+T2,Candidate,Not selected,False
+T3,Candidate,Not selected,False
+T4,Low information or promo,Screened out,False
+T5,Low information or promo,Screened out,False
+T6,Outside lexical screen,Screened out,False
+T7,Candidate,Not selected,False
+T8,Duplicate T1,Screened out,False
+P9,Candidate,Not selected,False
+T10,Candidate,Ambiguous,True

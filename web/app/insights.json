@@ -1,0 +1,2657 @@
+{
+  "generated_at": "2026-12-28T13:15:45+00:00",
+  "meta": {
+    "data_sources": {
+      "database": "private/runs.sqlite",
+      "evidence_json": "web/app/evidence.json"
+    },
+    "historical_n": 74,
+    "live_n": 6,
+    "opportunities_ranked": 1,
+    "opportunities_unranked": 11,
+    "partial_n": 4,
+    "synthetic_n": 0,
+    "themes": 12,
+    "warnings": [
+      "Unknown settlement timing excluded from known-time percentages.",
+      "Do not treat complaint share as Google Pay settlement rate.",
+      "Pilot live sample is not representative of full candidate pool."
+    ]
+  },
+  "metrics": {
+    "barriers": {
+      "behavioural": {
+        "potential reluctance to use app for off-record sharing": {
+          "denominator": 10,
+          "n": 1,
+          "unknown_count": 0
+        },
+        "unknown": {
+          "denominator": 10,
+          "n": 9,
+          "unknown_count": 9
+        }
+      },
+      "functional": {
+        "Extremely hard to split a receipt across multiple people": {
+          "denominator": 10,
+          "n": 1,
+          "unknown_count": 0
+        },
+        "Lack of confirmation before deleting progress": {
+          "denominator": 10,
+          "n": 1,
+          "unknown_count": 0
+        },
+        "mandatory in-app payments to record inputs": {
+          "denominator": 10,
+          "n": 1,
+          "unknown_count": 0
+        },
+        "unknown": {
+          "denominator": 10,
+          "n": 7,
+          "unknown_count": 7
+        }
+      }
+    },
+    "coverage": {
+      "combined_n": 84,
+      "historical_n": 74,
+      "live_n": 6,
+      "partial_n": 4,
+      "synthetic_n": 0
+    },
+    "funnel": {
+      "approved_for_inference": 10,
+      "fresh_screen_candidates": 923,
+      "historical_candidates": 923,
+      "imported_records": 8869,
+      "notes": "Funnel uses local SQLite only. Live analysis counts are deduplicated latest ok non-mock results for approved records.",
+      "reportable_live": 29,
+      "with_live_analysis": 10
+    },
+    "motivations": {
+      "desire for flexibility in settling up": {
+        "denominator": 10,
+        "n": 1,
+        "unknown_count": 0
+      },
+      "ease of payment records and user-friendly interface": {
+        "denominator": 10,
+        "n": 1,
+        "unknown_count": 0
+      },
+      "unknown": {
+        "denominator": 10,
+        "n": 8,
+        "unknown_count": 8
+      }
+    },
+    "pain_points": [
+      {
+        "badge": "live",
+        "evidence_sample": "requires in-app payments for recording additional inputs",
+        "label": "requires in-app payments for recording additional inputs",
+        "record_id": "A4011"
+      },
+      {
+        "badge": "partial",
+        "evidence_sample": "incorrect splitting",
+        "label": "incorrect splitting",
+        "record_id": "A4015"
+      },
+      {
+        "badge": "live",
+        "evidence_sample": "Extremely hard to split a receipt across multiple people",
+        "label": "Extremely hard to split a receipt across multiple people",
+        "record_id": "A4019"
+      },
+      {
+        "badge": "live",
+        "evidence_sample": "showing owe balance of only 1 member whereas we have 3 members",
+        "label": "Inaccurate display of group owe balances",
+        "record_id": "A4021"
+      },
+      {
+        "badge": "live",
+        "evidence_sample": "showing owe balance of only 1 member whereas we have 3 members",
+        "label": "only one member shown despite three members.",
+        "record_id": "A4021"
+      },
+      {
+        "badge": "live",
+        "evidence_sample": "it deletes all your progress without confirmation",
+        "label": "Back button deletes progress without confirmation when splitting an item",
+        "record_id": "A4029"
+      },
+      {
+        "badge": "partial",
+        "evidence_sample": "only gives the option for me to settle up",
+        "label": "lack of option to choose settle up direction",
+        "record_id": "A4047"
+      }
+    ],
+    "segments": {
+      "group_type": {
+        "flatmates": {
+          "denominator": 10,
+          "n": 1,
+          "unknown_count": 0
+        },
+        "unknown": {
+          "denominator": 10,
+          "n": 9,
+          "unknown_count": 9
+        }
+      },
+      "origin": {
+        "Google Play": {
+          "denominator": 10,
+          "n": 10,
+          "unknown_count": 0
+        }
+      },
+      "product_mentioned": {
+        "historical": {
+          "competitor": {
+            "denominator": 74,
+            "n": 3,
+            "unknown_count": 0
+          },
+          "gpay": {
+            "denominator": 74,
+            "n": 7,
+            "unknown_count": 0
+          },
+          "unknown": {
+            "denominator": 74,
+            "n": 64,
+            "unknown_count": 64
+          }
+        },
+        "live": {
+          "competitor": {
+            "denominator": 10,
+            "n": 1,
+            "unknown_count": 0
+          },
+          "unknown": {
+            "denominator": 10,
+            "n": 9,
+            "unknown_count": 9
+          }
+        }
+      },
+      "role": {
+        "unknown": {
+          "denominator": 10,
+          "n": 10,
+          "unknown_count": 10
+        }
+      }
+    },
+    "sentiment": {
+      "combined": {
+        "counts": {
+          "Mixed": 5,
+          "Negative": 35,
+          "Neutral": 23,
+          "Positive": 20,
+          "unknown": 1
+        },
+        "denominator": 84,
+        "known_denominator": 83,
+        "unknown_count": 1
+      },
+      "combined_known_percent": {
+        "Mixed": 6.0,
+        "Negative": 42.2,
+        "Neutral": 27.7,
+        "Positive": 24.1
+      },
+      "historical": {
+        "Mixed": {
+          "denominator": 74,
+          "n": 5,
+          "unknown_count": 0
+        },
+        "Negative": {
+          "denominator": 74,
+          "n": 30,
+          "unknown_count": 0
+        },
+        "Neutral": {
+          "denominator": 74,
+          "n": 23,
+          "unknown_count": 0
+        },
+        "Positive": {
+          "denominator": 74,
+          "n": 16,
+          "unknown_count": 0
+        }
+      },
+      "live": {
+        "Negative": {
+          "denominator": 10,
+          "n": 5,
+          "unknown_count": 0
+        },
+        "Positive": {
+          "denominator": 10,
+          "n": 4,
+          "unknown_count": 0
+        },
+        "unknown": {
+          "denominator": 10,
+          "n": 1,
+          "unknown_count": 1
+        }
+      }
+    },
+    "settlement": {
+      "payment_state": {
+        "unknown": {
+          "denominator": 10,
+          "n": 10,
+          "unknown_count": 10
+        }
+      },
+      "timing_quick_vs_delayed": {
+        "delayed": {
+          "denominator": 0,
+          "n": 0,
+          "unknown_count": 10
+        },
+        "note": "Quick vs delayed only among records with known within_seven_days.",
+        "quick": {
+          "denominator": 0,
+          "n": 0,
+          "unknown_count": 10
+        }
+      },
+      "within_seven_days": {
+        "denominator_known": 0,
+        "no": null,
+        "total_n": 10,
+        "unknown_excluded": 10,
+        "yes": null
+      }
+    },
+    "themes": [
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 4,
+        "label": "Allocation",
+        "live_n": 0,
+        "n": 4,
+        "theme_id": "T001"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 0,
+        "label": "difficulty splitting receipts",
+        "live_n": 1,
+        "n": 1,
+        "theme_id": "T002"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 0,
+        "label": "ease of settlement",
+        "live_n": 1,
+        "n": 1,
+        "theme_id": "T003"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 0,
+        "label": "ease of tracking shared expenses",
+        "live_n": 1,
+        "n": 1,
+        "theme_id": "T004"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 15,
+        "label": "Follow-up",
+        "live_n": 0,
+        "n": 15,
+        "theme_id": "T005"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 0,
+        "label": "Incorrect group balance representation after app update.",
+        "live_n": 1,
+        "n": 1,
+        "theme_id": "T006"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 6,
+        "label": "Reciprocity",
+        "live_n": 0,
+        "n": 6,
+        "theme_id": "T007"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 11,
+        "label": "Recording",
+        "live_n": 1,
+        "n": 11,
+        "theme_id": "T008"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 19,
+        "label": "Timing",
+        "live_n": 0,
+        "n": 19,
+        "theme_id": "T009"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 0,
+        "label": "transparency",
+        "live_n": 1,
+        "n": 1,
+        "theme_id": "T010"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 0,
+        "label": "UI navigation bug",
+        "live_n": 1,
+        "n": 1,
+        "theme_id": "T011"
+      },
+      {
+        "distinct_threads_historical": 0,
+        "historical_n": 19,
+        "label": "Visibility",
+        "live_n": 0,
+        "n": 19,
+        "theme_id": "T012"
+      }
+    ]
+  },
+  "opportunities": [
+    {
+      "behaviour": "experiences friction related to timing",
+      "controllability": "partially addressable via reminders, status clarity, and UX copy",
+      "counterexample_note": "Counterexample within theme: A4975, A5043, A5530, R143, R264, R446, Y1282, Y1404",
+      "equal_weight_rank": 1,
+      "falsifying_question": "What would convince you that 'Timing' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing timing friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only"
+      ],
+      "observation": "Theme 'Timing' appears across 19 approved references (19 historical, 0 live, 0 synthetic).",
+      "opportunity_id": "O009",
+      "opposing_ids": [],
+      "outcome": "faster perceived settlement closure or reduced follow-up burden",
+      "priority_index": 63.75,
+      "priority_index_equal_weights": 62.5,
+      "ranked": true,
+      "score_rationales": {
+        "confidence": "multiple consistent historical summaries",
+        "frequency": "among most recurrent (n=19, threads=19)",
+        "metric_link": "timing theme linked to settlement window metric",
+        "product_influence": "mostly external/social context in historical sample",
+        "severity": "historical summaries describe repeated effort (no live severity field)",
+        "source_consistency": "3 source contexts; counterexample examined"
+      },
+      "scores": {
+        "confidence": 3,
+        "frequency": 5,
+        "metric_link": 4,
+        "product_influence": 1,
+        "severity": 3,
+        "source_consistency": 5
+      },
+      "segment": "group expense participants (historical Reddit / store reviews)",
+      "supporting_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "P280",
+        "P351",
+        "P474",
+        "P638",
+        "R143",
+        "R149",
+        "R240",
+        "R264",
+        "R272",
+        "R298",
+        "R318",
+        "R446",
+        "R51",
+        "Y1282",
+        "Y1372",
+        "Y1404"
+      ],
+      "theme_id": "T009",
+      "title": "Timing",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: Allocation",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'Allocation' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing allocation friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'Allocation' appears across 4 approved references (4 historical, 0 live, 0 synthetic).",
+      "opportunity_id": "O001",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "multiple consistent historical summaries",
+        "frequency": "recurs across records (n=4, threads=4)",
+        "metric_link": "no within_seven_days assertions in supporting live rows",
+        "product_influence": "mostly external/social context in historical sample",
+        "severity": "historical-only; severity not coded in live analyses",
+        "source_consistency": "2 independent contexts"
+      },
+      "scores": {
+        "confidence": 3,
+        "frequency": 3,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": 1,
+        "source_consistency": 3
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "P481",
+        "R395",
+        "R534",
+        "Y556"
+      ],
+      "theme_id": "T001",
+      "title": "Allocation",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: difficulty splitting receipts",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'difficulty splitting receipts' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing difficulty splitting receipts friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'difficulty splitting receipts' appears across 1 approved references (0 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O002",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "at least one high-confidence live analysis",
+        "frequency": "isolated (n=1, threads=1)",
+        "metric_link": "metric link not established from data",
+        "product_influence": "live records lack explicit product mention",
+        "severity": "insufficient severity evidence",
+        "source_consistency": "one context only"
+      },
+      "scores": {
+        "confidence": 4,
+        "frequency": 1,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": null,
+        "source_consistency": 1
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "A4019"
+      ],
+      "theme_id": "T002",
+      "title": "difficulty splitting receipts",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: ease of settlement",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'ease of settlement' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing ease of settlement friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'ease of settlement' appears across 1 approved references (0 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O003",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "at least one high-confidence live analysis",
+        "frequency": "isolated (n=1, threads=1)",
+        "metric_link": "metric link not established from data",
+        "product_influence": "live records lack explicit product mention",
+        "severity": "insufficient severity evidence",
+        "source_consistency": "one context only"
+      },
+      "scores": {
+        "confidence": 4,
+        "frequency": 1,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": null,
+        "source_consistency": 1
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "A4031"
+      ],
+      "theme_id": "T003",
+      "title": "ease of settlement",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: ease of tracking shared expenses",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'ease of tracking shared expenses' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing ease of tracking shared expenses friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'ease of tracking shared expenses' appears across 1 approved references (0 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O004",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "single live corroboration only",
+        "frequency": "isolated (n=1, threads=1)",
+        "metric_link": "metric link not established from data",
+        "product_influence": "product influence unclear",
+        "severity": "minor inconvenience in coded severity",
+        "source_consistency": "one context only"
+      },
+      "scores": {
+        "confidence": 2,
+        "frequency": 1,
+        "metric_link": null,
+        "product_influence": null,
+        "severity": 1,
+        "source_consistency": 1
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "A4011"
+      ],
+      "theme_id": "T004",
+      "title": "ease of tracking shared expenses",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "experiences friction related to follow-up",
+      "controllability": "partially addressable via reminders, status clarity, and UX copy",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'Follow-up' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing follow-up friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'Follow-up' appears across 15 approved references (15 historical, 0 live, 0 synthetic).",
+      "opportunity_id": "O005",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "faster perceived settlement closure or reduced follow-up burden",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "multiple consistent historical summaries",
+        "frequency": "among most recurrent (n=15, threads=15)",
+        "metric_link": "no within_seven_days assertions in supporting live rows",
+        "product_influence": "mostly external/social context in historical sample",
+        "severity": "historical summaries describe repeated effort (no live severity field)",
+        "source_consistency": "2 independent contexts"
+      },
+      "scores": {
+        "confidence": 3,
+        "frequency": 5,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": 3,
+        "source_consistency": 3
+      },
+      "segment": "group expense participants (historical Reddit / store reviews)",
+      "supporting_ids": [
+        "P1",
+        "P102",
+        "P192",
+        "P243",
+        "P352",
+        "P363",
+        "P665",
+        "P668",
+        "R194",
+        "R225",
+        "R239",
+        "R348",
+        "R403",
+        "Y1268",
+        "Y1361"
+      ],
+      "theme_id": "T005",
+      "title": "Follow-up",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: Incorrect group balance representation after app update.",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'Incorrect group balance representation after app update.' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing incorrect group balance representation after app update. friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'Incorrect group balance representation after app update.' appears across 1 approved references (0 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O006",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "at least one high-confidence live analysis",
+        "frequency": "isolated (n=1, threads=1)",
+        "metric_link": "metric link not established from data",
+        "product_influence": "live records lack explicit product mention",
+        "severity": "insufficient severity evidence",
+        "source_consistency": "one context only"
+      },
+      "scores": {
+        "confidence": 4,
+        "frequency": 1,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": null,
+        "source_consistency": 1
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "A4021"
+      ],
+      "theme_id": "T006",
+      "title": "Incorrect group balance representation after app update.",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: Reciprocity",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'Reciprocity' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing reciprocity friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'Reciprocity' appears across 6 approved references (6 historical, 0 live, 0 synthetic).",
+      "opportunity_id": "O007",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "multiple consistent historical summaries",
+        "frequency": "recurs across records (n=6, threads=6)",
+        "metric_link": "no within_seven_days assertions in supporting live rows",
+        "product_influence": "mostly external/social context in historical sample",
+        "severity": "historical-only; severity not coded in live analyses",
+        "source_consistency": "2 independent contexts"
+      },
+      "scores": {
+        "confidence": 3,
+        "frequency": 3,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": 1,
+        "source_consistency": 3
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "R195",
+        "R35",
+        "R97",
+        "Y1286",
+        "Y1313",
+        "Y1315"
+      ],
+      "theme_id": "T007",
+      "title": "Reciprocity",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "experiences friction related to recording",
+      "controllability": "partially addressable via reminders, status clarity, and UX copy",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'Recording' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing recording friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'Recording' appears across 11 approved references (11 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O008",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "faster perceived settlement closure or reduced follow-up burden",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "historical pattern plus live corroboration",
+        "frequency": "among most recurrent (n=11, threads=12)",
+        "metric_link": "no within_seven_days assertions in supporting live rows",
+        "product_influence": "live records lack explicit product mention",
+        "severity": "historical-only; severity not coded in live analyses",
+        "source_consistency": "3 source contexts; counterexample examined"
+      },
+      "scores": {
+        "confidence": 3,
+        "frequency": 5,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": 1,
+        "source_consistency": 5
+      },
+      "segment": "group expense participants (historical Reddit / store reviews)",
+      "supporting_ids": [
+        "A4047",
+        "A4082",
+        "A4120",
+        "A4234",
+        "A4566",
+        "A4812",
+        "A4839",
+        "A4933",
+        "A5032",
+        "A5502",
+        "R129"
+      ],
+      "theme_id": "T008",
+      "title": "Recording",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: transparency",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'transparency' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing transparency friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'transparency' appears across 1 approved references (0 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O010",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "single live corroboration only",
+        "frequency": "isolated (n=1, threads=1)",
+        "metric_link": "metric link not established from data",
+        "product_influence": "live records lack explicit product mention",
+        "severity": "insufficient severity evidence",
+        "source_consistency": "one context only"
+      },
+      "scores": {
+        "confidence": 2,
+        "frequency": 1,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": null,
+        "source_consistency": 1
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "A4001"
+      ],
+      "theme_id": "T010",
+      "title": "transparency",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "reports issues clustered as: UI navigation bug",
+      "controllability": "partially addressable where product surfaces balances and settlement state",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'UI navigation bug' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing ui navigation bug friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'UI navigation bug' appears across 1 approved references (0 historical, 1 live, 0 synthetic).",
+      "opportunity_id": "O011",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "improved trust in balance accuracy and settlement flow",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "at least one high-confidence live analysis",
+        "frequency": "isolated (n=1, threads=1)",
+        "metric_link": "metric link not established from data",
+        "product_influence": "product influence unclear",
+        "severity": "insufficient severity evidence",
+        "source_consistency": "one context only"
+      },
+      "scores": {
+        "confidence": 4,
+        "frequency": 1,
+        "metric_link": null,
+        "product_influence": null,
+        "severity": null,
+        "source_consistency": 1
+      },
+      "segment": "users describing shared expenses in pilot sample",
+      "supporting_ids": [
+        "A4029"
+      ],
+      "theme_id": "T011",
+      "title": "UI navigation bug",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    },
+    {
+      "behaviour": "experiences friction related to visibility",
+      "controllability": "partially addressable via reminders, status clarity, and UX copy",
+      "counterexample_note": "Opposing settlement pattern IDs: A4975, A5043, A5530, R143, R264",
+      "falsifying_question": "What would convince you that 'Visibility' is not driving avoidance or delayed settlement for this segment?",
+      "hypothesis": "Addressing visibility friction could improve settlement perception; requires primary validation.",
+      "limitations": [
+        "pilot live sample is small; exploratory only",
+        "one or more scoring dimensions left blank (unranked)"
+      ],
+      "observation": "Theme 'Visibility' appears across 19 approved references (19 historical, 0 live, 0 synthetic).",
+      "opportunity_id": "O012",
+      "opposing_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "R143",
+        "R264"
+      ],
+      "outcome": "faster perceived settlement closure or reduced follow-up burden",
+      "priority_index": null,
+      "priority_index_equal_weights": null,
+      "ranked": false,
+      "score_rationales": {
+        "confidence": "multiple consistent historical summaries",
+        "frequency": "among most recurrent (n=19, threads=19)",
+        "metric_link": "no within_seven_days assertions in supporting live rows",
+        "product_influence": "mostly external/social context in historical sample",
+        "severity": "historical-only; severity not coded in live analyses",
+        "source_consistency": "3 source contexts; counterexample examined"
+      },
+      "scores": {
+        "confidence": 3,
+        "frequency": 5,
+        "metric_link": null,
+        "product_influence": 1,
+        "severity": 1,
+        "source_consistency": 5
+      },
+      "segment": "group expense participants (historical Reddit / store reviews)",
+      "supporting_ids": [
+        "A4063",
+        "A4266",
+        "A4368",
+        "A4500",
+        "A4559",
+        "A4599",
+        "A5052",
+        "A5104",
+        "A5401",
+        "A5543",
+        "P459",
+        "P588",
+        "R467",
+        "R595",
+        "R639",
+        "R794",
+        "R900",
+        "Y1023",
+        "Y221"
+      ],
+      "theme_id": "T012",
+      "title": "Visibility",
+      "weights": {
+        "confidence": 0.1,
+        "frequency": 0.2,
+        "metric_link": 0.25,
+        "product_influence": 0.15,
+        "severity": 0.2,
+        "source_consistency": 0.1
+      }
+    }
+  ],
+  "records": [
+    {
+      "badge": "live",
+      "evidence_spans": [
+        {
+          "field": "relevance.classification",
+          "text": "split the bills"
+        },
+        {
+          "field": "relevance.evidence_type",
+          "text": "Good option"
+        },
+        {
+          "field": "discovery.sentiment",
+          "text": "Good option"
+        },
+        {
+          "field": "discovery.primary_theme",
+          "text": "very transparent on expenses each person made"
+        },
+        {
+          "field": "discovery.emerging_themes",
+          "text": "very transparent on expenses each person made"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4001",
+      "sentiment": "positive",
+      "source": "Google Play",
+      "summary": "Feedback mentions splitting bills and transparency, indicating relevance to shared expense product.",
+      "theme_id": "T010",
+      "thread_id": "04b7340f-51f8-4894-991f-19f0a1ed19b7"
+    },
+    {
+      "badge": "live",
+      "evidence_spans": [
+        {
+          "field": "payment_method",
+          "text": "requires in-app payments for recording additional inputs"
+        },
+        {
+          "field": "sentiment",
+          "text": "User friendly"
+        },
+        {
+          "field": "primary_theme",
+          "text": "makes the payment records easier"
+        },
+        {
+          "field": "motivation",
+          "text": "makes the payment records easier"
+        },
+        {
+          "field": "recommendation",
+          "text": "recommend the app for trips and also for travel groups"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4011",
+      "sentiment": "positive",
+      "source": "Google Play",
+      "summary": "User describes experience with Splitwise app",
+      "theme_id": "T004",
+      "thread_id": "9614a333-4f5c-459f-ad27-2afc677c9f6a"
+    },
+    {
+      "badge": "partial",
+      "evidence_spans": [
+        {
+          "field": "pain_points",
+          "text": "incorrect splitting"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4015",
+      "sentiment": "negative",
+      "source": "Google Play",
+      "summary": "User reports that the expense split was incorrect.",
+      "theme_id": null,
+      "thread_id": "a5b90801-2fe4-4174-8808-1d97468a3b37"
+    },
+    {
+      "badge": "partial",
+      "evidence_spans": [
+        {
+          "field": "product_mentioned",
+          "text": "app"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4017",
+      "sentiment": "unknown",
+      "source": "Google Play",
+      "summary": "The feedback mentions an app for splits, indicating relevance to shared expense context.",
+      "theme_id": null,
+      "thread_id": "d20dcfb9-c9f3-4e98-8a4c-2f15faebcd77"
+    },
+    {
+      "badge": "live",
+      "evidence_spans": [
+        {
+          "field": "relevance.classification",
+          "text": "Extremely hard to split a receipt across multiple people"
+        },
+        {
+          "field": "relevance.evidence_type",
+          "text": "Extremely hard to split a receipt across multiple people"
+        },
+        {
+          "field": "relevance.firsthand",
+          "text": "Extremely hard to split a receipt across multiple people"
+        },
+        {
+          "field": "relevance.language",
+          "text": "Extremely hard to split a receipt across multiple people"
+        },
+        {
+          "field": "discovery.pain_points",
+          "text": "Extremely hard to split a receipt across multiple people"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4019",
+      "sentiment": "negative",
+      "source": "Google Play",
+      "summary": "User reports difficulty splitting a receipt across multiple people, indicating a problem with the app's split functionality.",
+      "theme_id": "T002",
+      "thread_id": "13fd819b-dc44-4fb2-a6a9-3f511e0d4b02"
+    },
+    {
+      "badge": "live",
+      "evidence_spans": [
+        {
+          "field": "relevance.classification",
+          "text": "showing owe balance of only 1 member whereas we have 3 members"
+        },
+        {
+          "field": "relevance.evidence_type",
+          "text": "Don't know what this new update has done to my group."
+        },
+        {
+          "field": "relevance.firsthand",
+          "text": "Don't know what this new update has done to my group."
+        },
+        {
+          "field": "settlement.scope",
+          "text": "group"
+        },
+        {
+          "field": "discovery.sentiment",
+          "text": "Don't know what this new update has done to my group."
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4021",
+      "sentiment": "negative",
+      "source": "Google Play",
+      "summary": "User reports that the app shows owe balance for only 1 member despite having 3 members.",
+      "theme_id": "T006",
+      "thread_id": "bf711398-3302-4601-9c80-2ff320c60127"
+    },
+    {
+      "badge": "live",
+      "evidence_spans": [
+        {
+          "field": "pain_points",
+          "text": "it deletes all your progress without confirmation"
+        },
+        {
+          "field": "functional_barriers",
+          "text": "it deletes all your progress without confirmation"
+        },
+        {
+          "field": "primary_theme",
+          "text": "back button"
+        },
+        {
+          "field": "sentiment",
+          "text": "Please fix the back button"
+        },
+        {
+          "field": "relevance.classification",
+          "text": "Please fix the back button on the scan receipt page"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4029",
+      "sentiment": "negative",
+      "source": "Google Play",
+      "summary": "User reports a bug they encountered while using the app.",
+      "theme_id": "T011",
+      "thread_id": "40585297-5050-4851-8eb4-4920e346172d"
+    },
+    {
+      "badge": "live",
+      "evidence_spans": [
+        {
+          "field": "primary_theme",
+          "text": "easy Settlement"
+        },
+        {
+          "field": "secondary_themes",
+          "text": "Money quarrel / row / wrangle"
+        },
+        {
+          "field": "emerging_themes",
+          "text": "reliable , easy to split"
+        },
+        {
+          "field": "sentiment",
+          "text": "easy Settlement"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4031",
+      "sentiment": "positive",
+      "source": "Google Play",
+      "summary": "User describes positive experience with split and settle, no disputes.",
+      "theme_id": "T003",
+      "thread_id": "5545a482-da90-4a5e-aaf1-105db14e04fb"
+    },
+    {
+      "badge": "partial",
+      "evidence_spans": [
+        {
+          "field": "relevance.classification",
+          "text": "Amazing app"
+        },
+        {
+          "field": "relevance.evidence_type",
+          "text": "Amazing app"
+        },
+        {
+          "field": "relevance.explanation",
+          "text": "splitting costs and tracking money for groups and flatmates"
+        },
+        {
+          "field": "relevance.firsthand",
+          "text": "Amazing app"
+        },
+        {
+          "field": "relevance.language",
+          "text": "Amazing app"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4037",
+      "sentiment": "positive",
+      "source": "Google Play",
+      "summary": "User expresses positive opinion about the app for splitting costs and tracking money for groups and flatmates.",
+      "theme_id": null,
+      "thread_id": "103c018e-b640-4afb-962c-ca9625ef9e21"
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4047",
+      "sentiment": "Neutral",
+      "source": "Google Play",
+      "summary": "Wants to record a friend’s advance in the opposite direction.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "partial",
+      "evidence_spans": [
+        {
+          "field": "pain_points",
+          "text": "only gives the option for me to settle up"
+        },
+        {
+          "field": "motivations",
+          "text": "Please always give the option to choose the Settle up direction"
+        }
+      ],
+      "historical_quote": null,
+      "record_id": "A4047",
+      "sentiment": "negative",
+      "source": "Google Play",
+      "summary": "The feedback is a request about the settle up direction feature, directly related to the product.",
+      "theme_id": "T008",
+      "thread_id": "6cc297e2-8c08-4eeb-a2a3-25bfbe0a910c"
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4063",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Disputes the displayed amount owed.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4082",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Wants an explicit way to write off debt.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4120",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Had to enter and erase a temporary payment to log another.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "Record a payment is hard to find."
+        }
+      ],
+      "historical_quote": "Record a payment is hard to find.",
+      "record_id": "A4234",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Could not readily find the payment recording control.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4266",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Finds settlement calculations opaque.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4368",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Individual balances seem right but proposed transfers are unclear.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4500",
+      "sentiment": "Positive",
+      "source": "Google Play",
+      "summary": "Values a clear calculation of who pays whom.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4559",
+      "sentiment": "Neutral",
+      "source": "Google Play",
+      "summary": "Wants to offset reciprocal debts across groups.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4566",
+      "sentiment": "Mixed",
+      "source": "Google Play",
+      "summary": "Likes shared tracking but cannot record a payment from another person.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4599",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Reports unexpected settlement figures.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4812",
+      "sentiment": "Neutral",
+      "source": "Google Play",
+      "summary": "Wants scheduled bank rent payments reflected in the ledger.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A4839",
+      "sentiment": "Mixed",
+      "source": "Google Play",
+      "summary": "Wants to settle an individual group expense.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "didn't record a payment I had made via Venmo so I had to add a cash payment note."
+        }
+      ],
+      "historical_quote": "didn't record a payment I had made via Venmo so I had to add a cash payment note.",
+      "record_id": "A4933",
+      "sentiment": "Mixed",
+      "source": "Google Play",
+      "summary": "Entered a cash note after a Venmo payment failed to appear.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "We used it for a 7 person, 4 week trip to Africa and easily settled up afterwards."
+        }
+      ],
+      "historical_quote": "We used it for a 7 person, 4 week trip to Africa and easily settled up afterwards.",
+      "record_id": "A4975",
+      "sentiment": "Positive",
+      "source": "Google Play",
+      "summary": "Seven travellers settled after a four-week trip.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "the other person can still click on Settle Up for the same item, causing DOUBLE ENTRIES"
+        }
+      ],
+      "historical_quote": "the other person can still click on Settle Up for the same item, causing DOUBLE ENTRIES",
+      "record_id": "A5032",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Reports duplicate entries when both parties can mark settlement.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "Everyone enters their expenses and settles up at the end."
+        }
+      ],
+      "historical_quote": "Everyone enters their expenses and settles up at the end.",
+      "record_id": "A5043",
+      "sentiment": "Positive",
+      "source": "Google Play",
+      "summary": "The group enters costs as it travels and settles at the end.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A5052",
+      "sentiment": "Positive",
+      "source": "Google Play",
+      "summary": "Debt simplification helps settle balances.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A5104",
+      "sentiment": "Positive",
+      "source": "Google Play",
+      "summary": "Tracking ended arguments between siblings.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A5401",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Reports inconsistent balances across members.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "would be nice if you could pick certain expenses to settle and not just the amount"
+        }
+      ],
+      "historical_quote": "would be nice if you could pick certain expenses to settle and not just the amount",
+      "record_id": "A5502",
+      "sentiment": "Neutral",
+      "source": "Google Play",
+      "summary": "Wants to choose which bills a payment settles.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A5530",
+      "sentiment": "Positive",
+      "source": "Google Play",
+      "summary": "Reports easy settlement during a holiday.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "A5543",
+      "sentiment": "Negative",
+      "source": "Google Play",
+      "summary": "Cannot offset reciprocal debts between groups as desired.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "How do I ask them without sounding rude?"
+        }
+      ],
+      "historical_quote": "How do I ask them without sounding rude?",
+      "record_id": "P1",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Office lunch payer hesitates to ask after a week.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P102",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Dinner payer worried that asking could damage friendships.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P192",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "A diner avoids outings to escape chasing repayments.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P243",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Prompt repayment as a diner contrasts with awkward follow-up for orders.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P280",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Friends did not volunteer their shares of movie tickets after booking.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P351",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Two people deferred reconciling household balances for months.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P352",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "New friendships make the author worry about appearing miserly.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "I have tried sending nudges through Spltiwise app and email reminders but no luck."
+        }
+      ],
+      "historical_quote": "I have tried sending nudges through Spltiwise app and email reminders but no luck.",
+      "record_id": "P363",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Some balances persist for months despite Splitwise and email reminders.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "A place to see all pending splits from all groups, without the need for manually searching for each group."
+        }
+      ],
+      "historical_quote": "A place to see all pending splits from all groups, without the need for manually searching for each group.",
+      "record_id": "P459",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Wants one pending list across GPay groups, partial payments and netting.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P474",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "A student pays on the spot but worries while waiting for others.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P481",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Student paid for their own food and faced pressure to split equally.",
+      "theme_id": "T001",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P588",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Trip participants reconstructed balances from WhatsApp on the last evening.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P638",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Flatmates say they still need to enter other expenses before settling.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P665",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "A regular café payer fears harming friendships by asking for shares.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "P668",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "A student was judged for asking for a small reimbursement.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "Add paid to the next column if they paid."
+        }
+      ],
+      "historical_quote": "Add paid to the next column if they paid.",
+      "record_id": "R129",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Tracks payment confirmations in a separate spreadsheet column.",
+      "theme_id": "T008",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "Almost always they pay digitally immediately."
+        }
+      ],
+      "historical_quote": "Almost always they pay digitally immediately.",
+      "record_id": "R143",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "A WhatsApp receipt and individual amounts usually precede immediate payment.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R149",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Logs expenses and personally asks others to pay immediately.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R194",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "One diner kept paying to avoid an awkward pause.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R195",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Expected friends to reciprocate but accumulated costs instead.",
+      "theme_id": "T007",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R225",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "After having to chase someone the payer avoids fronting again.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R239",
+      "sentiment": "Mixed",
+      "source": "Reddit",
+      "summary": "Pays within minutes but avoids fronting because chasing is uncomfortable.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R240",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Collects shares at the counter before paying the full bill.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R264",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Close friends routinely repay on time.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "We usually clear balances after big trip or in few months."
+        }
+      ],
+      "historical_quote": "We usually clear balances after big trip or in few months.",
+      "record_id": "R272",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Friends clear accumulated balances after trips or at intervals of months.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "we settle it then and there by UPI to him/her, before we head home."
+        }
+      ],
+      "historical_quote": "we settle it then and there by UPI to him/her, before we head home.",
+      "record_id": "R298",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Trip costs are pooled in advance while local friends settle before leaving.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R318",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Friends waited until term end to clear balances.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "when i pay, they wait for days till i ask them"
+        }
+      ],
+      "historical_quote": "when i pay, they wait for days till i ask them",
+      "record_id": "R348",
+      "sentiment": "Negative",
+      "source": "Reddit",
+      "summary": "Sends money promptly via GPay but has to ask others and negotiate amounts.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R35",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Friends take turns covering outings.",
+      "theme_id": "T007",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R395",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Only diners who ate are included in some splits.",
+      "theme_id": "T001",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "I use gpay and that's the polite way of saying please share"
+        }
+      ],
+      "historical_quote": "I use gpay and that's the polite way of saying please share",
+      "record_id": "R403",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Uses GPay to ask for a share politely.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R446",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Friends transfer ahead of bookings to avoid balances.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R467",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Hostel group uses GPay and also liked Splitwise.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "My friend sent me his part of the bill 2 months after we both forgot about it."
+        }
+      ],
+      "historical_quote": "My friend sent me his part of the bill 2 months after we both forgot about it.",
+      "record_id": "R51",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Both forgot a share that was paid two months later.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R534",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "The method changes with how familiar the group is.",
+      "theme_id": "T001",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "Switched from splitwise to gpay."
+        }
+      ],
+      "historical_quote": "Switched from splitwise to gpay.",
+      "record_id": "R595",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Praises the group experience after switching to GPay.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R639",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Finds a GPay group more efficient.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R794",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "One friend pays and the group splits in GPay.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "R900",
+      "sentiment": "Positive",
+      "source": "Reddit",
+      "summary": "Values being able to settle without switching apps.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "I make sure to pay next time"
+        }
+      ],
+      "historical_quote": "I make sure to pay next time",
+      "record_id": "R97",
+      "sentiment": "Neutral",
+      "source": "Reddit",
+      "summary": "Small expenses below ₹500 are returned on the next outing.",
+      "theme_id": "T007",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y1023",
+      "sentiment": "Neutral",
+      "source": "YouTube",
+      "summary": "Asks whose account gets the money.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y1268",
+      "sentiment": "Positive",
+      "source": "YouTube",
+      "summary": "Humour makes asking for repayment easier.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y1282",
+      "sentiment": "Positive",
+      "source": "YouTube",
+      "summary": "Prefers instant repayment because future reciprocity is uncertain.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y1286",
+      "sentiment": "Neutral",
+      "source": "YouTube",
+      "summary": "Will cover trusted relatives but uses separate checks with less familiar people.",
+      "theme_id": "T007",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "we’d just take turns covering."
+        }
+      ],
+      "historical_quote": "we’d just take turns covering.",
+      "record_id": "Y1313",
+      "sentiment": "Neutral",
+      "source": "YouTube",
+      "summary": "Friends alternate paying at drive-throughs without an exact ledger.",
+      "theme_id": "T007",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y1315",
+      "sentiment": "Neutral",
+      "source": "YouTube",
+      "summary": "Expects repayment more strongly for large purchases.",
+      "theme_id": "T007",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "i feel weird reminding someone they owe me money so i just eat the cost"
+        }
+      ],
+      "historical_quote": "i feel weird reminding someone they owe me money so i just eat the cost",
+      "record_id": "Y1361",
+      "sentiment": "Negative",
+      "source": "YouTube",
+      "summary": "Would absorb the cost to avoid asking.",
+      "theme_id": "T005",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y1372",
+      "sentiment": "Negative",
+      "source": "YouTube",
+      "summary": "Trip accommodation remained unpaid for months despite an agreement.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "had to wait until payday (like 3-4 days) to pay my friend for my $15 meal."
+        }
+      ],
+      "historical_quote": "had to wait until payday (like 3-4 days) to pay my friend for my $15 meal.",
+      "record_id": "Y1404",
+      "sentiment": "Mixed",
+      "source": "YouTube",
+      "summary": "A diner waited for payday and repaid after several days despite embarrassment.",
+      "theme_id": "T009",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [],
+      "historical_quote": null,
+      "record_id": "Y221",
+      "sentiment": "Neutral",
+      "source": "YouTube",
+      "summary": "Asks how to access money sent in a group.",
+      "theme_id": "T012",
+      "thread_id": null
+    },
+    {
+      "badge": "historical",
+      "evidence_spans": [
+        {
+          "field": "historical.quote",
+          "text": "we always only pay for what we ordered."
+        }
+      ],
+      "historical_quote": "we always only pay for what we ordered.",
+      "record_id": "Y556",
+      "sentiment": "Neutral",
+      "source": "YouTube",
+      "summary": "Group consistently pays by item ordered.",
+      "theme_id": "T001",
+      "thread_id": null
+    }
+  ],
+  "taxonomy_version": "phase5_v1",
+  "themes": [
+    {
+      "canonical_label": "Allocation",
+      "contradictory_notes": [],
+      "historical_ids": [
+        "P481",
+        "R395",
+        "R534",
+        "Y556"
+      ],
+      "live_ids": [],
+      "member_labels": [
+        "Allocation"
+      ],
+      "merge_rationale": "Single label cluster: Allocation",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "P481",
+        "R395",
+        "R534",
+        "Y556"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T001"
+    },
+    {
+      "canonical_label": "difficulty splitting receipts",
+      "contradictory_notes": [],
+      "historical_ids": [],
+      "live_ids": [
+        "A4019"
+      ],
+      "member_labels": [
+        "difficulty splitting receipts"
+      ],
+      "merge_rationale": "Single label cluster: difficulty splitting receipts",
+      "secondary_themes": [
+        "single person burden"
+      ],
+      "supporting_ids": [
+        "A4019"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T002"
+    },
+    {
+      "canonical_label": "ease of settlement",
+      "contradictory_notes": [],
+      "historical_ids": [],
+      "live_ids": [
+        "A4031"
+      ],
+      "member_labels": [
+        "ease of settlement"
+      ],
+      "merge_rationale": "Single label cluster: ease of settlement",
+      "secondary_themes": [
+        "conflict avoidance"
+      ],
+      "supporting_ids": [
+        "A4031"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T003"
+    },
+    {
+      "canonical_label": "ease of tracking shared expenses",
+      "contradictory_notes": [],
+      "historical_ids": [],
+      "live_ids": [
+        "A4011"
+      ],
+      "member_labels": [
+        "ease of tracking shared expenses"
+      ],
+      "merge_rationale": "Single label cluster: ease of tracking shared expenses",
+      "secondary_themes": [
+        "requirement of in-app payments",
+        "suitability for travel groups"
+      ],
+      "supporting_ids": [
+        "A4011"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T004"
+    },
+    {
+      "canonical_label": "Follow-up",
+      "contradictory_notes": [],
+      "historical_ids": [
+        "P1",
+        "P102",
+        "P192",
+        "P243",
+        "P352",
+        "P363",
+        "P665",
+        "P668",
+        "R194",
+        "R225",
+        "R239",
+        "R348",
+        "R403",
+        "Y1268",
+        "Y1361"
+      ],
+      "live_ids": [],
+      "member_labels": [
+        "Follow-up"
+      ],
+      "merge_rationale": "Single label cluster: Follow-up",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "P1",
+        "P102",
+        "P192",
+        "P243",
+        "P352",
+        "P363",
+        "P665",
+        "P668",
+        "R194",
+        "R225",
+        "R239",
+        "R348",
+        "R403",
+        "Y1268",
+        "Y1361"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T005"
+    },
+    {
+      "canonical_label": "Incorrect group balance representation after app update.",
+      "contradictory_notes": [],
+      "historical_ids": [],
+      "live_ids": [
+        "A4021"
+      ],
+      "member_labels": [
+        "Incorrect group balance representation after app update."
+      ],
+      "merge_rationale": "Single label cluster: Incorrect group balance representation after app update.",
+      "secondary_themes": [
+        "App update impact on group expense tracking."
+      ],
+      "supporting_ids": [
+        "A4021"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T006"
+    },
+    {
+      "canonical_label": "Reciprocity",
+      "contradictory_notes": [],
+      "historical_ids": [
+        "R195",
+        "R35",
+        "R97",
+        "Y1286",
+        "Y1313",
+        "Y1315"
+      ],
+      "live_ids": [],
+      "member_labels": [
+        "Reciprocity"
+      ],
+      "merge_rationale": "Single label cluster: Reciprocity",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "R195",
+        "R35",
+        "R97",
+        "Y1286",
+        "Y1313",
+        "Y1315"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T007"
+    },
+    {
+      "canonical_label": "Recording",
+      "contradictory_notes": [],
+      "historical_ids": [
+        "A4047",
+        "A4082",
+        "A4120",
+        "A4234",
+        "A4566",
+        "A4812",
+        "A4839",
+        "A4933",
+        "A5032",
+        "A5502",
+        "R129"
+      ],
+      "live_ids": [
+        "A4047"
+      ],
+      "member_labels": [
+        "Recording"
+      ],
+      "merge_rationale": "Single label cluster: Recording",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "A4047",
+        "A4082",
+        "A4120",
+        "A4234",
+        "A4566",
+        "A4812",
+        "A4839",
+        "A4933",
+        "A5032",
+        "A5502",
+        "R129"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T008"
+    },
+    {
+      "canonical_label": "Timing",
+      "contradictory_notes": [],
+      "historical_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "P280",
+        "P351",
+        "P474",
+        "P638",
+        "R143",
+        "R149",
+        "R240",
+        "R264",
+        "R272",
+        "R298",
+        "R318",
+        "R446",
+        "R51",
+        "Y1282",
+        "Y1372",
+        "Y1404"
+      ],
+      "live_ids": [],
+      "member_labels": [
+        "Timing"
+      ],
+      "merge_rationale": "Single label cluster: Timing",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "A4975",
+        "A5043",
+        "A5530",
+        "P280",
+        "P351",
+        "P474",
+        "P638",
+        "R143",
+        "R149",
+        "R240",
+        "R264",
+        "R272",
+        "R298",
+        "R318",
+        "R446",
+        "R51",
+        "Y1282",
+        "Y1372",
+        "Y1404"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T009"
+    },
+    {
+      "canonical_label": "transparency",
+      "contradictory_notes": [],
+      "historical_ids": [],
+      "live_ids": [
+        "A4001"
+      ],
+      "member_labels": [
+        "transparency"
+      ],
+      "merge_rationale": "Single label cluster: transparency",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "A4001"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T010"
+    },
+    {
+      "canonical_label": "UI navigation bug",
+      "contradictory_notes": [],
+      "historical_ids": [],
+      "live_ids": [
+        "A4029"
+      ],
+      "member_labels": [
+        "UI navigation bug"
+      ],
+      "merge_rationale": "Single label cluster: UI navigation bug",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "A4029"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T011"
+    },
+    {
+      "canonical_label": "Visibility",
+      "contradictory_notes": [],
+      "historical_ids": [
+        "A4063",
+        "A4266",
+        "A4368",
+        "A4500",
+        "A4559",
+        "A4599",
+        "A5052",
+        "A5104",
+        "A5401",
+        "A5543",
+        "P459",
+        "P588",
+        "R467",
+        "R595",
+        "R639",
+        "R794",
+        "R900",
+        "Y1023",
+        "Y221"
+      ],
+      "live_ids": [],
+      "member_labels": [
+        "Visibility"
+      ],
+      "merge_rationale": "Single label cluster: Visibility",
+      "secondary_themes": [],
+      "supporting_ids": [
+        "A4063",
+        "A4266",
+        "A4368",
+        "A4500",
+        "A4559",
+        "A4599",
+        "A5052",
+        "A5104",
+        "A5401",
+        "A5543",
+        "P459",
+        "P588",
+        "R467",
+        "R595",
+        "R639",
+        "R794",
+        "R900",
+        "Y1023",
+        "Y221"
+      ],
+      "synthetic_ids": [],
+      "theme_id": "T012"
+    }
+  ]
+}

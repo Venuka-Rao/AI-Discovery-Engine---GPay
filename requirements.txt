@@ -1,0 +1,6 @@
+# Phase 2 researcher pipeline uses the Python 3.12 standard library only.
+# No third-party packages are required for import, clean, reconcile or tests.
+# Install Python 3.12, then:
+#   py -3.12 -m venv .venv
+#   .\.venv\Scripts\activate
+#   python -m unittest discover -s researcher/tests

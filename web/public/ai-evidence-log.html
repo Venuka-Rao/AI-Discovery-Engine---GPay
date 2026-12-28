@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Evidence Log · Shared expense discovery</title>
+  <style>
+    :root {
+      --bg: #f8fafd;
+      --surface: #fff;
+      --text: #1f1f1f;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --primary: #1a73e8;
+      --warn: #ea4335;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131314;
+        --surface: #1e1f20;
+        --text: #e3e3e3;
+        --muted: #c4c7c5;
+        --border: #444746;
+        --primary: #a8c7fa;
+        --warn: #f28b82;
+      }
+    }
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    h1 { font-size: 1.5rem; font-weight: 500; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.1rem; font-weight: 500; margin: 1.75rem 0 0.5rem; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); font-size: 0.875rem; }
+    .warn { color: var(--warn); font-weight: 500; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+    a { color: var(--primary); }
+    code { font-size: 0.9em; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="muted">Shared expense discovery · Research prototype · not an official Google product</p>
+    <h1>AI Evidence Log</h1>
+    <p class="muted">Sanitised coursework document for mentors. No private archive text, credentials, or human label files.</p>
+    <p><a href="/">← Back to Discovery Engine</a></p>
+
+    <section class="card">
+      <h2>1. Purpose</h2>
+      <p>
+        This log summarises how public sources were screened, how AI coding was applied, what was validated,
+        and what remains unknown. Figures are from published artefacts only.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Sources and funnel</h2>
+      <ul>
+        <li>Collected records (published stats): <strong>8,769</strong></li>
+        <li>Cleaned: <strong>5,160</strong></li>
+        <li>Relevant candidates (keyword screen): <strong>923</strong></li>
+        <li>Historical coded sample published: <strong>74</strong></li>
+        <li>Approved for live inference (pilot): <strong>10</strong></li>
+        <li>Live AI reportable: <strong>6</strong> · Partial: <strong>4</strong> · Synthetic published: <strong>0</strong></li>
+        <li>Unapproved candidates remaining: <strong>913</strong> (not processed)</li>
+      </ul>
+      <p class="muted">Sources include Google Play, App Store, Reddit and YouTube. Counts describe the research pipeline, not a Google Pay settlement rate.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Model and contract</h2>
+      <ul>
+        <li>Contract: V2 nested JSON (prompt / schema version <code>2.0</code>)</li>
+        <li>Live model used in pilot / golden runs: <code>openai/gpt-oss-120b</code> via Groq (free tier)</li>
+        <li>Public Live AI route: single anonymised record; server-side key; rate and free-quota limits</li>
+        <li>Bulk research: local researcher machine only</li>
+      </ul>
+      <p class="muted">Exact excerpts are validated as substrings of source text. Invented quotes are quarantined.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Sample selection</h2>
+      <ul>
+        <li>Historical 74: curated coded snapshot for the public explorer</li>
+        <li>Live pilot 10: explicitly approved candidates under <code>private_analysis</code></li>
+        <li>Golden set 20: evaluation IDs under <code>golden_evaluation</code> (separate from research insights)</li>
+      </ul>
+      <p class="warn">Do not treat the historical 74 or the live pilot as the full AI-processed corpus.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Synthesis (Phase 5)</h2>
+      <ul>
+        <li>Theme clusters: <strong>12</strong></li>
+        <li>Opportunities ranked / unranked: <strong>1</strong> / <strong>11</strong></li>
+        <li>Ranked opportunity: Timing (<code>O009</code>), priority index <strong>63.75</strong></li>
+      </ul>
+      <p class="muted">
+        Ranking requires all six PRD score dimensions. Unranked items lack scores (often <code>metric_link</code>).
+        Ranks are investigation priorities, not predicted business uplift.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Golden-set evaluation</h2>
+      <ul>
+        <li>Human-labelled N: <strong>0</strong> (blind labels not locked)</li>
+        <li>AI predictions available: <strong>19</strong> / 20 (hidden until labels lock)</li>
+        <li>Missing AI ID: <code>A0</code> (schema / quote validation failed after retries)</li>
+        <li>Agreement, accuracy, precision, recall, F1, confusion matrix: <strong>pending</strong></li>
+        <li>Quote verification rate: <strong>pending</strong></li>
+      </ul>
+      <p class="warn">No fabricated evaluation metrics. Values appear only after independent human labelling.</p>
+    </section>
+
+    <section class="card">
+      <h2>7. Corrections and disagreements</h2>
+      <p>
+        Documented prompt / validation corrections from engineering phases include invented-quote quarantine,
+        empty-string coercion to <code>unknown</code>, and free-tier spacing for TPM limits.
+      </p>
+      <p class="muted">
+        Case-level researcher corrections against golden AI outputs: <strong>none yet</strong> — awaiting locked human labels.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Exclusions and unknowns</h2>
+      <ul>
+        <li>Unknown settlement timing excluded from known-time percentages</li>
+        <li>Competitor feedback distinguished from Google Pay markers where labelled</li>
+        <li>Private SQLite, raw CSVs and human label files are not published</li>
+        <li>Paid API usage: none (free credits only)</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>9. Limitations</h2>
+      <ul>
+        <li>Live pilot is exploratory and not representative of all 923 candidates</li>
+        <li>Public comments rarely contain entry and settlement timestamps</li>
+        <li>Golden-set metrics are incomplete until blind labels are finished</li>
+        <li>Cross-instance public quotas need Upstash (or equivalent) before heavy production live AI</li>
+      </ul>
+    </section>
+
+    <p class="muted">Generated for coursework handoff · Discovery Engine link: <a href="/">application home</a></p>
+  </main>
+</body>
+</html>
