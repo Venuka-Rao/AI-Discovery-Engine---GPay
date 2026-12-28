@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
   { id: 'insights', label: 'What we heard', icon: 'insights' },
+  { id: 'journey', label: 'Settlement journey', icon: 'route' },
   { id: 'segments', label: 'Who said it', icon: 'groups' },
   { id: 'opportunities', label: 'Opportunity ideas', icon: 'flag' },
   { id: 'evidence', label: 'Read the evidence', icon: 'manage_search' },
@@ -15,6 +16,12 @@ export const NAV_ITEMS = [
 export default function AppShell({ pageId, onNavigate, children }) {
   const [drawerOpen, setDrawer] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
+  const [mode,setMode] = useState('system')
+  useEffect(()=>{
+    const saved=localStorage.getItem('display') || 'system'
+    setMode(saved)
+    document.documentElement.dataset.mode=saved
+  },[])
   const current = NAV_ITEMS.find((n) => n.id === pageId) || NAV_ITEMS[0]
 
   useEffect(() => {
@@ -41,6 +48,12 @@ export default function AppShell({ pageId, onNavigate, children }) {
         </div>
         <span className="app-header-page">{current.label}</span>
         <div className="app-header-spacer" />
+        <select aria-label="Display mode" style={{width:'auto'}} value={mode} onChange={e=>{
+          const value=e.target.value
+          setMode(value)
+          document.documentElement.dataset.mode=value
+          localStorage.setItem('display',value)
+        }}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </header>
 
       {drawerOpen ? (

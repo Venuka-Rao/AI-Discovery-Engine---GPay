@@ -8,7 +8,7 @@ import AppShell from '../components/AppShell.js'
 import OverviewView from '../components/views/OverviewView.js'
 import InsightsView from '../components/views/InsightsView.js'
 import SegmentsView from '../components/views/SegmentsView.js'
-import OpportunitiesView from '../components/views/OpportunitiesView.js'
+import OpportunitiesView, {Journey} from '../components/Research.js'
 import EvidenceView from '../components/views/EvidenceView.js'
 import LiveAnalyseView from '../components/views/LiveAnalyseView.js'
 import MethodView from '../components/views/MethodView.js'
@@ -19,6 +19,7 @@ export default function Page() {
   let body = null
   if (pageId === 'overview') body = <OverviewView stats={stats} insights={insights} />
   else if (pageId === 'insights') body = <InsightsView insights={insights} />
+  else if (pageId === 'journey') body = <Journey />
   else if (pageId === 'segments') body = <SegmentsView insights={insights} />
   else if (pageId === 'opportunities') body = <OpportunitiesView insights={insights} />
   else if (pageId === 'evidence')

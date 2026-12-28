@@ -29,7 +29,7 @@ const STEPS = [
     id: 'synthesise',
     title: 'Synthesise',
     detail: 'Themes grouped; opportunities scored only when evidence is complete',
-    count: '12 themes · 1 scored idea',
+    count: '12 themes · 4 comparisons',
   },
   {
     id: 'check',
@@ -40,7 +40,7 @@ const STEPS = [
   {
     id: 'publish',
     title: 'Publish',
-    detail: 'Explorer + Evidence Log. Private raw files stay offline.',
+    detail: 'Research explorer. Private raw files stay offline.',
     count: 'This site',
   },
 ]

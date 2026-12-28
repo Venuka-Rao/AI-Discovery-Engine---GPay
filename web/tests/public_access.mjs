@@ -143,7 +143,9 @@ test('client analyse path keeps API key server-side only', () => {
 
 test('private research archive paths are outside web deploy root', () => {
   assert.equal(existsSync(join(root, 'private')), false)
-  assert.equal(existsSync(join(root, '..', 'private')), true)
+  for (const file of ['golden_set.csv','relevant_feedback.csv','results.jsonl','raw_feedback.csv']) {
+    for (const folder of ['', 'app', 'public']) assert.equal(existsSync(join(root,folder,file)),false)
+  }
 })
 
 test('rate limit per minute blocks after configured threshold', async () => {

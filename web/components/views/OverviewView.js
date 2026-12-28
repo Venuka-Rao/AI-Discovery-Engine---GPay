@@ -1,4 +1,6 @@
 'use client'
+import {Objective} from '../Research.js'
+import {ideas,pain as distinctPain} from '../../lib/research.mjs'
 
 import Badge from '../Badge.js'
 import DoughnutChart from '../charts/DoughnutChart.js'
@@ -15,8 +17,8 @@ export default function OverviewView({ stats, insights }) {
   const meta = insights?.meta || {}
   const metrics = insights?.metrics || {}
   const themes = insights?.themes || []
-  const pain = (metrics.pain_points || []).slice(0, 5)
-  const ranked = (insights?.opportunities || []).filter((o) => o.ranked)
+  const pain = distinctPain.slice(0, 5)
+
 
   const sourceItems = Object.entries(stats?.sources || {}).map(([label, value]) => ({ label, value }))
   const sentimentCombined = metrics.sentiment?.combined?.counts || {}
@@ -45,6 +47,7 @@ export default function OverviewView({ stats, insights }) {
 
   return (
     <div className="stack">
+      <Objective/>
       <p className="page-lead">
         Simple question: after someone adds a shared bill, how hard is it to get everyone paid up?
         This page shows what we found from real public feedback — not made-up numbers.
@@ -84,12 +87,8 @@ export default function OverviewView({ stats, insights }) {
         <div className="kpi-card">
           <div className="label">Opportunity ideas</div>
           <div className="kpi-value">
-            {((meta.opportunities_ranked || 0) + (meta.opportunities_unranked || 0)).toLocaleString('en-IN')}
+            {ideas.length} ranked for research
           </div>
-          <p className="caption">
-            {meta.opportunities_ranked || 0} scored for priority · {meta.opportunities_unranked || 0} still need more
-            evidence
-          </p>
         </div>
       </div>
 
@@ -143,27 +142,12 @@ export default function OverviewView({ stats, insights }) {
 
       <section className="card">
         <h2 className="title-section">Top opportunity to investigate next</h2>
-        {ranked.length === 0 ? (
-          <div className="empty-state">Nothing fully scored yet — see Opportunity ideas for the full list.</div>
-        ) : (
-          ranked.map((o) => (
-            <div key={o.opportunity_id} className="opp-ranked opp-snippet">
-              <strong className="opp-snippet-title">
-                {o.title} ({o.opportunity_id})
-              </strong>
-              <p className="meta-line">
-                Priority score {o.priority_index} / 100 · this is “what to dig into next”, not a promise of business
-                impact
-              </p>
-              <p className="body">{o.observation}</p>
-            </div>
-          ))
-        )}
+        <p>{ideas[0].title} · {ideas[0].total}/100 for research priority</p>
       </section>
 
       <p className="caption">
         Human-reviewed sample on the site: {meta.historical_n || 0} examples. Live AI pilot is a first look only —{' '}
-        {913} candidates are still waiting for approval before more AI runs.
+        {stats.candidates - meta.live_n - meta.partial_n} candidates are still waiting for approval before more AI runs.
       </p>
     </div>
   )

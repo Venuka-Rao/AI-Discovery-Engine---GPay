@@ -1,4 +1,5 @@
 'use client'
+import {Products} from '../Research.js'
 
 import { useMemo, useState } from 'react'
 import Badge from '../Badge.js'
@@ -11,7 +12,7 @@ function hasKnown(bucket) {
 
 export default function SegmentsView({ insights }) {
   const metrics = insights?.metrics || {}
-  const records = insights?.records || []
+  const records = (insights?.records || []).map(r=>({...r,sentiment:r.sentiment?.toLowerCase()}))
   const settlement = metrics.settlement || {}
   const quick = settlement.timing_quick_vs_delayed || {}
 
@@ -67,6 +68,7 @@ export default function SegmentsView({ insights }) {
 
   return (
     <div className="stack">
+      <Products/>
       <p className="page-lead">
         Break the feedback down by role, group type, product, and settlement behaviour. If we do not know a field, we
         leave it as unknown — we do not invent it.

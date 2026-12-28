@@ -1,4 +1,6 @@
 'use client'
+import {Quality} from '../Research.js'
+import {ideas} from '../../lib/research.mjs'
 
 import WorkflowDiagram from '../WorkflowDiagram.js'
 
@@ -8,6 +10,7 @@ export default function MethodView({ stats, insights }) {
 
   return (
     <div className="stack">
+      <Quality/>
       <p className="page-lead">
         Short version of how this research was done — and what you should <em>not</em> conclude from it.
       </p>
@@ -50,8 +53,7 @@ export default function MethodView({ stats, insights }) {
           <li>Approved for the live AI pilot: {funnel.approved_for_inference ?? '—'}</li>
           <li>Theme groups: {meta.themes ?? 0}</li>
           <li>
-            Opportunity ideas scored / still unscored: {meta.opportunities_ranked ?? 0} /{' '}
-            {meta.opportunities_unranked ?? 0}
+            Behavioural opportunities compared: {ideas.length}
           </li>
         </ul>
         <p className="meta-line">
@@ -74,18 +76,6 @@ export default function MethodView({ stats, insights }) {
           We set aside 20 examples for a blind human check. Until those labels are finished, accuracy scores stay{' '}
           <strong>pending</strong> — we will not invent them. An earlier keyword filter is separate from this AI check.
           Google Pay mentions, competitor apps, and tutorials are tagged separately so we do not mix them up.
-        </p>
-      </section>
-
-      <section className="card">
-        <h2 className="title-section">AI Evidence Log</h2>
-        <p className="body">
-          One shareable write-up of sources, method, coverage, and limits — safe for mentors (no private raw files).
-        </p>
-        <p>
-          <a href="/ai-evidence-log" target="_blank" rel="noopener noreferrer">
-            Open AI Evidence Log ↗
-          </a>
         </p>
       </section>
 

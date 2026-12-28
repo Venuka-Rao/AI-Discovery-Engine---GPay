@@ -1,12 +1,5 @@
-import { Roboto } from 'next/font/google'
-import './style.css'
 
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  display: 'swap',
-  variable: '--font-roboto',
-})
+import './style.css'
 
 export const metadata = {
   title: 'Shared expense discovery · Research workspace',
@@ -17,14 +10,14 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en" >
       <head>
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
         />
       </head>
-      <body className={roboto.className}>{children}</body>
+      <body >{children}</body>
     </html>
   )
 }

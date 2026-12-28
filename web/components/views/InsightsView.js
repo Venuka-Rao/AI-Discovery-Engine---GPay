@@ -1,4 +1,6 @@
 'use client'
+import {Cards} from '../Research.js'
+import {pain as distinctPain} from '../../lib/research.mjs'
 
 import { useState } from 'react'
 import Badge from '../Badge.js'
@@ -10,7 +12,7 @@ export default function InsightsView({ insights }) {
   const metrics = insights?.metrics || {}
   const themes = insights?.themes || []
   const byId = Object.fromEntries((insights?.records || []).map((r) => [r.record_id, r]))
-  const pain = metrics.pain_points || []
+  const pain = distinctPain
   const motivations = Object.entries(metrics.motivations || {})
     .filter(([k]) => k !== 'unknown')
     .sort((a, b) => (b[1].n || 0) - (a[1].n || 0))
@@ -28,6 +30,7 @@ export default function InsightsView({ insights }) {
 
   return (
     <div className="stack">
+      <Cards/>
       <p className="page-lead">
         What people keep talking about: themes, motivations, barriers, and pain points. On opportunity cards we
         separate <strong>what we saw</strong> from <strong>what we think it might mean</strong>.

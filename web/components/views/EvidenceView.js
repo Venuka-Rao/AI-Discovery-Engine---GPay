@@ -45,7 +45,7 @@ function mergeEvidence(historical, insightRecords) {
       url: prev?.url || r.url,
     })
   }
-  return [...byId.values()]
+  return [...byId.values()].map(r=>({...r,sentiment:r.sentiment?.toLowerCase()}))
 }
 
 export default function EvidenceView({ evidenceRows, insights, stats }) {
