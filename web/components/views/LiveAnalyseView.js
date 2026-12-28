@@ -169,8 +169,8 @@ export default function LiveAnalyseView() {
   }
 
   return (
-    <div>
-      <p className="body" style={{ marginTop: 8 }}>
+    <div className="stack">
+      <p className="page-lead">
         Paste one anonymised comment and see how the AI structures it. No login or passcode. The API key stays on the
         server; free-tier limits apply. If live AI is busy or offline, the rest of the research site still works. Bulk
         processing is not available here.

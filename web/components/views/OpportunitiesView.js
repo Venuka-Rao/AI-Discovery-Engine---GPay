@@ -17,14 +17,14 @@ export default function OpportunitiesView({ insights }) {
     : []
 
   return (
-    <div>
-      <p className="body" style={{ marginTop: 8 }}>
+    <div className="stack">
+      <p className="page-lead">
         Ideas worth investigating next. A score only appears when we have enough evidence on every scoring factor. No
         score = <strong>not ranked yet</strong> (not “bad”). Scores guide research priority — they do not promise
         revenue or conversion lift.
       </p>
 
-      <div className="grid-2" style={{ marginTop: 16 }}>
+      <div className="grid-2">
         <OpportunityMatrix title="Where scored ideas sit" opportunities={opportunities} />
         <section className="card">
           <h2 className="title-section">At a glance</h2>

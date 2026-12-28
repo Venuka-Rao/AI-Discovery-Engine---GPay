@@ -27,7 +27,7 @@ export default function Layout({ children }) {
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
       </head>
-      <body>
+      <body className={roboto.className}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

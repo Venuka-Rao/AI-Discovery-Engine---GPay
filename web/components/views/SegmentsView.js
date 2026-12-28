@@ -66,8 +66,8 @@ export default function SegmentsView({ insights }) {
   ]
 
   return (
-    <div>
-      <p className="body" style={{ marginTop: 8 }}>
+    <div className="stack">
+      <p className="page-lead">
         Break the feedback down by role, group type, product, and settlement behaviour. If we do not know a field, we
         leave it as unknown — we do not invent it.
       </p>

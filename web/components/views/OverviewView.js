@@ -44,13 +44,13 @@ export default function OverviewView({ stats, insights }) {
     .slice(0, 8)
 
   return (
-    <div>
-      <p className="body" style={{ marginTop: 8, maxWidth: 52 * 16 }}>
+    <div className="stack">
+      <p className="page-lead">
         Simple question: after someone adds a shared bill, how hard is it to get everyone paid up?
         This page shows what we found from real public feedback — not made-up numbers.
       </p>
 
-      <div className="kpi-grid" style={{ marginTop: 16 }}>
+      <div className="kpi-grid">
         <div className="kpi-card">
           <div className="label">Feedback we collected</div>
           <div className="kpi-value">{(stats?.total || 0).toLocaleString('en-IN')}</div>
@@ -68,10 +68,14 @@ export default function OverviewView({ stats, insights }) {
           <div className="kpi-value">
             {((meta.live_n || 0) + (meta.partial_n || 0)).toLocaleString('en-IN')}
           </div>
-          <p className="caption">
-            <Badge kind="live" /> clear {meta.live_n || 0} · <Badge kind="partial" /> incomplete{' '}
-            {meta.partial_n || 0}
-          </p>
+          <div className="kpi-meta">
+            <span className="kpi-meta-row">
+              <Badge kind="live" /> clear {meta.live_n || 0}
+            </span>
+            <span className="kpi-meta-row">
+              <Badge kind="partial" /> incomplete {meta.partial_n || 0}
+            </span>
+          </div>
         </div>
         <div className="kpi-card">
           <div className="label">Themes we grouped</div>
@@ -89,11 +93,13 @@ export default function OverviewView({ stats, insights }) {
         </div>
       </div>
 
-      {PLAIN_WARNINGS.map((w) => (
-        <p className="warn" key={w}>
-          {w}
-        </p>
-      ))}
+      <ul className="warn-list">
+        {PLAIN_WARNINGS.map((w) => (
+          <li className="warn" key={w}>
+            {w}
+          </li>
+        ))}
+      </ul>
 
       <div className="grid-2">
         <FunnelChart
@@ -141,8 +147,8 @@ export default function OverviewView({ stats, insights }) {
           <div className="empty-state">Nothing fully scored yet — see Opportunity ideas for the full list.</div>
         ) : (
           ranked.map((o) => (
-            <div key={o.opportunity_id} className="opp-ranked" style={{ paddingLeft: 12, marginBottom: 12 }}>
-              <strong>
+            <div key={o.opportunity_id} className="opp-ranked opp-snippet">
+              <strong className="opp-snippet-title">
                 {o.title} ({o.opportunity_id})
               </strong>
               <p className="meta-line">

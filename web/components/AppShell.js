@@ -89,8 +89,10 @@ export default function AppShell({ pageId, onNavigate, children }) {
       </aside>
 
       <main className="app-main" id="main-content">
-        <h1 className="title-page">{current.label}</h1>
-        {children}
+        <header className="page-header">
+          <h1 className="title-page">{current.label}</h1>
+        </header>
+        <div className="page-body">{children}</div>
       </main>
     </div>
   )

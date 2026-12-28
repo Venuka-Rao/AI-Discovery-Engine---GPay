@@ -5,8 +5,8 @@ export default function MethodView({ stats, insights }) {
   const funnel = insights?.metrics?.funnel || {}
 
   return (
-    <div>
-      <p className="body" style={{ marginTop: 8 }}>
+    <div className="stack">
+      <p className="page-lead">
         Short version of how this research was done — and what you should <em>not</em> conclude from it.
       </p>
 

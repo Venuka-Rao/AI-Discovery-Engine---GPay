@@ -75,8 +75,8 @@ export default function EvidenceView({ evidenceRows, insights, stats }) {
   const drawer = list.find((r) => r.record_id === drawerId)
 
   return (
-    <div>
-      <p className="body" style={{ marginTop: 8 }}>
+    <div className="stack">
+      <p className="page-lead">
         Browse the published examples ({list.length.toLocaleString('en-IN')} rows) drawn from{' '}
         {(stats?.total || 0).toLocaleString('en-IN')} collected records. Search, filter, and open the original post.
         This is not a settlement success rate — and private research files stay offline.
