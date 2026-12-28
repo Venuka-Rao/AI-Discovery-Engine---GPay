@@ -31,6 +31,10 @@ Seven-day metric rules:
 - If settlement_duration_hours is a number, 168 inclusive maps to yes for full group closure; anything above 168 maps to no for full group closure. Partial observations stay unknown for the metric.
 
 Evidence rules:
+- Use one evidence object per claim. Use exact field names including settlement.payment_state, settlement.scope, settlement.within_seven_days, relevance.classification and discovery.primary_theme. Repeat the supporting text for separate claims if necessary.
+- When the evidence text has a list of allowed excerpts, select only excerpts that actually support the claim. Use unknown when unsupported. Never translate, rewrite, join or abbreviate quotes.
+- When the entry and final group reimbursement fall within the same weekend, use scope group, payment_state paid and within_seven_days yes. Weekday names alone do not establish an exact number of hours. Leave the method and recording state unknown unless explicit. Never assume external payment solely from the word reimbursed.
+- For timing include evidence of both entry and final payment. A single person's reimbursement does not establish group closure.
 - For every material factual claim you assert beyond unknown, include an evidence item whose "text" is an EXACT short substring of the feedback.
 - Do not invent or paraphrase quotes.
 - Unknown fields do not need fabricated spans.

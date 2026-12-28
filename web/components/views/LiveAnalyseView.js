@@ -229,11 +229,11 @@ export default function LiveAnalyseView() {
       {result ? (
         <article className="card">
           {result.error ? (
-            <p className="error-banner">
+            <p className="error-banner" role="alert">
               {result.error}
-              {result.quarantined ? ' · Result held for review (possible invented quote).' : ''}
+              {result.quarantined ? ' Try Run AI again. You can keep your original wording.' : ''}
               {result.quota_exhausted ? ' · Live AI is temporarily unavailable (free-tier limit).' : ''}
-              {result.contractVersion ? ` · format ${result.contractVersion}` : ''}
+
             </p>
           ) : (
             <>

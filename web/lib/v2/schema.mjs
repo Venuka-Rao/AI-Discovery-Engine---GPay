@@ -1,6 +1,6 @@
 /** V2 structured analysis contract for shared-expense discovery. */
 
-export const PROMPT_VERSION = '2.0'
+export const PROMPT_VERSION = '2.1'
 export const SCHEMA_VERSION = '2.0'
 export const DEFAULT_MODEL = 'openai/gpt-oss-20b'
 

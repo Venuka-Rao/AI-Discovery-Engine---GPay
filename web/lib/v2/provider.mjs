@@ -31,6 +31,29 @@ const QUOTA_OFF_MESSAGE =
  * options.fetchImpl: custom fetch
  * Never call this from automated tests without mockResponse.
  */
+// Bound short-input evidence to verbatim choices. Keep the independent
+// validator for all responses, including long comments and mocked runs.
+function responseSchema(source) {
+  if (source.length > 240) return schema
+  const contract = structuredClone(schema)
+  const choices = source.split(/(?<=[.!?।])\s+|[;\n]+/u).map(s => s.trim()).filter(Boolean)
+  const props = contract.properties.evidence.items.properties
+  props.text.enum = [...new Set([source, ...choices])].slice(0, 16)
+  props.field.enum = ['relevance','context','journey','settlement','discovery','review']
+    .flatMap(section => Object.keys(contract.properties[section].properties).map(key => section + '.' + key))
+  return contract
+}
+
+function rejectionMessage(errors) {
+  if (errors.some(e => e.includes('invented_or_inexact_span')))
+    return 'A quoted passage did not exactly match your comment. The result was withheld.'
+  if (errors.some(e => e.startsWith('missing_evidence_for:')))
+    return 'The AI left out supporting text for a claim. The result was withheld.'
+  if (errors.some(e => e.startsWith('analysis.') || e.startsWith('evidence[')))
+    return 'The AI returned an incomplete or invalid response. The result was withheld.'
+  return 'The AI returned conflicting payment or timing details. The result was withheld.'
+}
+
 export async function analyseV2(text, options = {}) {
   const {
     env = process.env,
@@ -108,7 +131,7 @@ export async function analyseV2(text, options = {}) {
           messages,
           response_format: {
             type: 'json_schema',
-            json_schema: { name: 'discovery_v2', strict: true, schema }
+            json_schema: { name: 'discovery_v2', strict: true, schema: responseSchema(prepared) }
           },
           temperature: 0,
           // Free-tier TPM is tight; 4000 reduces truncated JSON vs 3500 while staying under typical 8k TPM.
@@ -140,7 +163,7 @@ export async function analyseV2(text, options = {}) {
     return {
       ok: false,
       status: 422,
-      error: 'Output failed schema or quote checks. Review manually.',
+      error: rejectionMessage(checked.errors),
       contractVersion: 'v2',
       schemaVersion: SCHEMA_VERSION,
       promptVersion: PROMPT_VERSION,

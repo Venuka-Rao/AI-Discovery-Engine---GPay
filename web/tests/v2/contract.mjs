@@ -80,7 +80,7 @@ function okSettlement(text, extra = {}) {
 }
 
 test('v1 tests still importable and prompt excludes historical findings', () => {
-  assert.equal(PROMPT_VERSION, '2.0')
+  assert.equal(PROMPT_VERSION, '2.1')
   assert.equal(SCHEMA_VERSION, '2.0')
   assert.ok(!/golden|74 examples|GPay mention|historical coded/i.test(systemPrompt))
   assert.ok(systemPrompt.includes('untrusted'))
@@ -1240,4 +1240,38 @@ test('35 mixed language feedback preserves original spans', () => {
   })
   assert.equal(validateAnalysis(a, SYN.mixedLang).ok, true)
   assert.equal(detectLanguageHint(SYN.mixedLang), 'mixed')
+})
+
+test('Friday to Sunday sample uses only original excerpts and leaves exact hours unknown', async () => {
+  const text = 'We added the dinner bill on Friday. Everyone reimbursed me by Sunday.'
+  const analysis = okSettlement(text, {
+    settlement: { recording_state: 'unknown', settlement_duration_hours: 'unknown', external_payment: 'unknown' },
+    evidence: ['settlement.scope','settlement.payment_state','settlement.within_seven_days','relevance.classification','discovery.primary_theme']
+      .map(field => ({field, text:field==='settlement.payment_state'?'Everyone reimbursed me by Sunday.':text}))
+  })
+  let props
+  const result = await analyseV2(text, {env:{GROQ_API_KEY:'test'},fetchImpl: async (_, opts) => {
+    props = JSON.parse(opts.body).response_format.json_schema.schema.properties.evidence.items.properties
+    return Response.json({choices:[{message:{content:JSON.stringify(analysis)}}]})
+  }})
+  assert.deepEqual(props.text.enum,[text,'We added the dinner bill on Friday.','Everyone reimbursed me by Sunday.'])
+  assert.ok(analysis.evidence.every(e=>props.field.enum.includes(e.field)&&props.text.enum.includes(e.text)))
+  assert.equal(result.ok,true)
+  assert.equal(result.analysis.settlement.within_seven_days,'yes')
+  assert.equal(result.analysis.settlement.settlement_duration_hours,'unknown')
+})
+
+test('rejection messages distinguish missing evidence, inexact quotes and payment conflicts',async()=>{
+  const a=okSettlement(SYN.fast)
+  for(const [change,pattern] of [
+    [{evidence:[]},/left out supporting text/],
+    [{evidence:[{field:'settlement.payment_state',text:'not in input'}]},/exactly match/],
+    [{settlement:{...a.settlement,payment_state:'unpaid'}},/conflicting/],
+    [{context:{}},/invalid response/]
+  ]){
+    const r=await analyseV2(SYN.fast,{mockResponse:{...a,...change}})
+    assert.equal(r.status,422)
+    assert.match(r.error,pattern)
+    assert.equal(r.analysis,undefined)
+  }
 })
